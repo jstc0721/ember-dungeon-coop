@@ -98,20 +98,28 @@
       flex-shrink: 0;
       background: linear-gradient(180deg, #211b32 0%, #141020 55%, #0e0b17 100%);
       border-bottom: 1px solid rgba(245, 203, 92, 0.28);
-      padding: calc(5px + var(--pad-top)) calc(12px + var(--pad-right)) 5px calc(12px + var(--pad-left));
+      padding: calc(4px + var(--pad-top)) calc(10px + var(--pad-right)) 4px calc(10px + var(--pad-left));
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 12px;
+      gap: 6px 8px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       min-width: 0;
+    }
+
+    #topHud .hud-group:first-child {
+      flex: 1 1 auto;
+    }
+
+    #topHud .hud-group:last-child {
+      flex-shrink: 0;
     }
 
     .hero-portrait-frame {
@@ -143,10 +151,11 @@
 
     .brand-title {
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--gold);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       white-space: nowrap;
+      flex-shrink: 0;
       text-shadow: 0 0 12px rgba(245, 203, 92, 0.42);
     }
 
@@ -155,10 +164,11 @@
       border: 1px solid rgba(255, 148, 66, 0.55);
       color: #ffe0b5;
       border-radius: 8px;
-      padding: 2.5px 9px;
-      font-size: 12px;
+      padding: 2px 7px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
 
@@ -167,10 +177,11 @@
       border: 1px solid rgba(116, 228, 255, 0.58);
       color: #74e4ff;
       border-radius: 8px;
-      padding: 2.5px 8px;
-      font-size: 11.5px;
+      padding: 2px 6px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: transform 0.1s ease, filter 0.15s ease;
     }
@@ -184,14 +195,15 @@
     }
 
     .objective-text {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #ffe28a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 320px;
-      padding: 2px 9px;
+      max-width: 155px;
+      flex-shrink: 1;
+      padding: 2px 7px;
       border-radius: 7px;
       background: rgba(245, 203, 92, 0.08);
       border: 1px solid rgba(245, 203, 92, 0.22);
@@ -199,6 +211,8 @@
 
     /* ==================== 左上角显眼角色生命与核心状态铭牌 ==================== */
     #heroVitalsPanel {
+      width: 100%;
+      box-sizing: border-box;
       pointer-events: auto;
       display: flex;
       align-items: center;
@@ -406,12 +420,18 @@
     }
 
     .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      height: 26px;
       background: linear-gradient(180deg, #2e2642 0%, #201a30 100%);
       color: #ece6fa;
       border: 1px solid #4c4069;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 12px;
+      border-radius: 7px;
+      padding: 0 7px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -630,8 +650,8 @@
 
     #minimapCanvas {
       display: block;
-      width: 168px;
-      height: 126px;
+      width: 176px;
+      height: 132px;
       background: #09070f;
       border-radius: 6px;
       border: 1px solid #2b243b;
@@ -649,10 +669,12 @@
       flex-direction: column;
       gap: 6px;
       pointer-events: none;
-      width: 274px;
+      width: 248px;
     }
 
     .mini-info-card {
+      width: 100%;
+      box-sizing: border-box;
       background: linear-gradient(180deg, rgba(20, 16, 32, 0.86) 0%, rgba(12, 10, 20, 0.86) 100%);
       border: 1px solid rgba(94, 80, 128, 0.72);
       border-radius: 9px;
@@ -960,23 +982,50 @@
     }
 
     .class-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
-      gap: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .class-card {
+      flex: 0 1 calc(25% - 6px);
+      min-width: 156px;
+      box-sizing: border-box;
       background: #1f1930;
       border: 2px solid #3c3357;
       border-radius: 12px;
-      padding: 9px 8px;
+      padding: 9px 9px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 5px;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .title-cta-primary {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .title-cta-secondary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .title-cta-secondary .secondary-btn {
+      padding: 8px 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .class-card:hover {
@@ -1042,6 +1091,10 @@
       color: #b7adc9;
       line-height: 1.4;
       flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     /* ==================== 冒险难度选择区（标题页 & 暂停页） ==================== */
@@ -1945,13 +1998,17 @@
 
     .minimap-legend {
       width: 100%;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px 7px;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      gap: 3px 6px;
       font-size: 10px;
       color: #9b92b0;
-      max-width: 168px;
+      max-width: 176px;
+    }
+
+    .minimap-legend span {
+      white-space: nowrap;
     }
 
     .minimap-legend i {
@@ -2142,10 +2199,8 @@
     }
 
     #comboBadge {
-      position: absolute;
-      top: 174px;
-      left: calc(12px + var(--pad-left));
-      z-index: 22;
+      position: static;
+      align-self: flex-start;
       pointer-events: none;
       display: none;
       align-items: baseline;
@@ -2194,8 +2249,8 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      min-width: 146px;
-      max-width: 210px;
+      min-width: 174px;
+      max-width: 214px;
       padding: 5px 9px 5px 7px;
       background: rgba(16, 13, 27, 0.92);
       border: 2px solid #3f3658;
@@ -2222,7 +2277,7 @@
       opacity: 0.45;
       border-style: dashed;
       cursor: default;
-      min-width: 118px;
+      min-width: 132px;
     }
 
     .wslot-icon {
@@ -2254,10 +2309,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: nowrap;
       gap: 4px;
       font-size: 10px;
       color: #a99fc2;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .wslot-top span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wslot-top span:last-child {
+      flex-shrink: 0;
     }
 
     .wslot-name {
@@ -2366,7 +2433,7 @@
     #dualResonanceBar {
       position: absolute;
       left: 50%;
-      bottom: calc(74px + var(--pad-bottom));
+      bottom: calc(78px + var(--pad-bottom));
       transform: translateX(-50%);
       z-index: 23;
       display: none;
@@ -2415,10 +2482,11 @@
       display: none;
       flex-direction: column;
       gap: 4px;
-      width: 192px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: rgba(14, 16, 30, 0.88);
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(14, 16, 30, 0.90);
       border: 1.5px solid #38bdf8;
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
       pointer-events: auto;
@@ -2441,27 +2509,30 @@
 
     #coopPingBar {
       display: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
-      flex-wrap: wrap;
-      width: 196px;
+      width: 100%;
+      box-sizing: border-box;
       pointer-events: auto;
     }
 
     #coopPingBar.visible {
-      display: flex;
+      display: grid;
     }
 
     .coop-ping-btn {
-      flex: 1 1 auto;
-      padding: 3px 6px;
+      padding: 4px 2px;
       border-radius: 7px;
       border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(14, 18, 34, 0.88);
+      background: rgba(14, 18, 34, 0.90);
       color: #cfe8ff;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .coop-ping-btn:hover {
@@ -2471,7 +2542,8 @@
 
     #coopUltWrap {
       display: none;
-      width: 196px;
+      width: 100%;
+      box-sizing: border-box;
       pointer-events: auto;
     }
 
@@ -3211,7 +3283,7 @@
     body.compact-landscape .hud-btn { min-height: 28px; padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
     /* 横屏小地图、Boss条、角色显眼血量铭牌、连击徽章与左侧提示紧凑化 */
-    body.compact-landscape #leftOverlayHud { top: 6px; left: calc(8px + var(--pad-left)); width: 216px; gap: 4px; }
+    body.compact-landscape #leftOverlayHud { top: 6px; left: calc(8px + var(--pad-left)); width: 220px; gap: 4px; }
     body.compact-landscape #heroVitalsPanel { padding: 5px 7px; gap: 6px; border-radius: 10px; }
     body.compact-landscape .hero-portrait-frame { width: 36px; height: 36px; border-radius: 8px; }
     body.compact-landscape #heroPortraitCanvas { width: 32px; height: 32px; }
@@ -3225,11 +3297,11 @@
     body.compact-landscape #miniObjCard,
     body.compact-landscape #miniSkillCard { display: none; }
     body.compact-landscape .mini-info-card { padding: 4px 7px; font-size: 10px; }
-    body.compact-landscape #comboBadge { top: 82px; left: calc(8px + var(--pad-left)); padding: 2px 8px; }
+    body.compact-landscape #comboBadge { padding: 2px 8px; }
     body.compact-landscape #comboNum { font-size: 16px; }
     body.compact-landscape #minimapPanel { top: 6px; right: calc(8px + var(--pad-right)); padding: 4px; gap: 3px; }
     body.compact-landscape #minimapCanvas { width: 108px; height: 81px; }
-    body.compact-landscape .minimap-legend { font-size: 9px; gap: 2px 5px; max-width: 108px; }
+    body.compact-landscape .minimap-legend { font-size: 9px; gap: 2px 4px; max-width: 108px; grid-template-columns: repeat(3, auto); }
     body.compact-landscape #bossBarWrap { top: 6px; width: min(296px, 42%); }
     body.compact-landscape .boss-card { padding: 4px 8px; }
     body.compact-landscape .boss-head { font-size: 11px; margin-bottom: 3px; }
@@ -3264,8 +3336,8 @@
       transform: translateX(-50%);
       gap: 5px;
     }
-    body.compact-landscape .weapon-slot { min-width: 108px; max-width: 138px; padding: 4px 6px; gap: 5px; border-radius: 9px; }
-    body.compact-landscape .weapon-slot.empty { min-width: 88px; }
+    body.compact-landscape .weapon-slot { min-width: 132px; max-width: 162px; padding: 4px 6px; gap: 5px; border-radius: 9px; }
+    body.compact-landscape .weapon-slot.empty { min-width: 96px; }
     body.compact-landscape .wslot-icon { width: 26px; height: 20px; }
     body.compact-landscape .wslot-name { font-size: 11px; }
     body.compact-landscape .wslot-affix { font-size: 9px; }
@@ -3273,10 +3345,10 @@
     body.compact-landscape .wslot-energy-track { height: 4px; }
     body.compact-landscape .wslot-energy-txt { font-size: 8.5px; min-width: 24px; }
     body.compact-landscape .weapon-swap-hint { display: none; }
-    body.compact-landscape #dualResonanceBar { bottom: calc(60px + var(--pad-bottom)); gap: 4px; }
+    body.compact-landscape #dualResonanceBar { bottom: calc(64px + var(--pad-bottom)); gap: 4px; }
     body.compact-landscape .res-pill { font-size: 9.5px; padding: 1px 6px; }
     body.compact-landscape .res-pill.res-hint { display: none; }
-    body.is-wechat.compact-landscape #dualResonanceBar { bottom: calc(67px + var(--pad-bottom)); }
+    body.is-wechat.compact-landscape #dualResonanceBar { bottom: calc(71px + var(--pad-bottom)); }
     body.compact-landscape #interactGroup { bottom: calc(56px + var(--pad-bottom)); gap: 6px; }
     body.compact-landscape #btnInteract { font-size: 11.5px; padding: 6px 12px; }
     body.compact-landscape #btnSalvage { font-size: 11px; padding: 6px 10px; }
@@ -3301,8 +3373,10 @@
     body.compact-landscape .record-cell span { font-size: 10px; }
     body.compact-landscape .record-cell strong { font-size: 13px; }
     body.compact-landscape .class-section-title { font-size: 11px; margin: 2px 0 5px; }
-    body.compact-landscape .class-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 7px; }
-    body.compact-landscape .class-card { padding: 6px 6px; gap: 3px; border-radius: 9px; }
+    body.compact-landscape .class-grid { gap: 5px; margin-bottom: 7px; }
+    body.compact-landscape .class-card { flex: 0 1 calc(25% - 4px); min-width: 0; padding: 6px 6px; gap: 3px; border-radius: 9px; }
+    body.compact-landscape .title-cta-secondary { gap: 5px; }
+    body.compact-landscape .title-cta-secondary .secondary-btn { padding: 6px 4px; font-size: 10.5px; }
     body.compact-landscape .class-avatar-box { width: 28px; height: 28px; }
     body.compact-landscape .class-avatar-box canvas { width: 26px; height: 26px; }
     body.compact-landscape .class-name { font-size: 11.5px; }
@@ -3343,7 +3417,7 @@
     body.compact-landscape .shard-banner { padding: 4px 12px; font-size: 12px; margin-bottom: 7px; }
     body.compact-landscape .poster-modal-box { width: min(560px, 92%); padding: 8px 12px; }
     body.compact-landscape .poster-layout { display: flex; align-items: center; justify-content: center; gap: 14px; }
-    body.compact-landscape #coopMateCard { width: 158px; padding: 4px 7px; gap: 3px; }
+    body.compact-landscape #coopMateCard { width: 100%; padding: 4px 8px; gap: 3px; }
     body.compact-landscape .mate-head { font-size: 10px; }
     body.compact-landscape .coop-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     body.compact-landscape .coop-panel { padding: 8px 10px; gap: 5px; }
@@ -3373,11 +3447,12 @@
     /* 超窄横屏视口（含微信顶底栏挤占后 <= 700px 宽度）防重叠布局 */
     body.narrow-landscape .objective-text,
     body.narrow-landscape #btnQuality { display: none; }
-    body.narrow-landscape #leftOverlayHud { width: 184px; }
+    body.narrow-landscape #leftOverlayHud { width: 188px; }
     body.narrow-landscape #hudHeroName { display: none; }
-    body.narrow-landscape .class-grid { grid-template-columns: repeat(3, 1fr); }
-    body.narrow-landscape .weapon-slot { min-width: 92px; max-width: 114px; padding: 3px 5px; }
-    body.narrow-landscape .weapon-slot.empty { min-width: 76px; }
+    body.narrow-landscape .class-card { flex: 0 1 calc(33.333% - 4px); }
+    body.narrow-landscape .title-cta-secondary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.narrow-landscape .weapon-slot { min-width: 108px; max-width: 126px; padding: 3px 5px; }
+    body.narrow-landscape .weapon-slot.empty { min-width: 82px; }
 
     /* 微信内置浏览器防边缘侧滑返回误触（置于 compact-landscape 之后确保优先级生效；旋转 90° 时物理左边缘对应局部 bottom） */
     body.is-wechat #joystickZone,
@@ -3567,17 +3642,11 @@
         </div>
       </div>
 
-      <!-- 街机连击计数徽章 -->
-      <div id="comboBadge">
-        <span id="comboNum">0</span>
-        <span id="comboLbl">连击</span>
-      </div>
-
       <!-- 左上角显眼角色生命铭牌与技能冷却提示 -->
       <div id="leftOverlayHud">
         <div id="heroVitalsPanel">
           <div id="heroPortraitFrame" class="hero-portrait-frame" title="点击查看当前职业与祝福">
-            <canvas id="heroPortraitCanvas" width="32" height="32"></canvas>
+            <canvas id="heroPortraitCanvas" width="64" height="64"></canvas>
           </div>
           <div class="vitals-main">
             <div class="vitals-top-row">
@@ -3623,6 +3692,11 @@
         <div id="miniSkillCard" class="mini-info-card">
           [Space] 冲刺：<span id="cdDashTxt" class="cd-ready">就绪</span><br />
           [Q] <span id="novaNameTxt">武器战技</span>：<span id="cdNovaTxt" class="cd-ready">就绪</span>
+        </div>
+        <!-- 街机连击计数徽章 -->
+        <div id="comboBadge">
+          <span id="comboNum">0</span>
+          <span id="comboLbl">连击</span>
         </div>
       </div>
 
@@ -3786,16 +3860,14 @@
             <div class="guide-card">
               <h4>💻 电脑端操控</h4>
               WASD / 方向键移动 · 鼠标左键攻击 · 右键自动走位<br />
-              Space 冲刺 · Q 技能 · E 喝药 · <strong>Tab / X / 滚轮 换武器（后台极速回能）</strong><br />
-              F 拾取装备 / 进铁匠铺与商店 · <strong>G 一键分解多余武器换金币</strong><br />
-              P / Esc 随时暂停自动存档 · 铁匠铺支持 1/2/3 快捷锻造
+              Space 冲刺 · Q 战技 · E 喝药 · U 双星奥义 · <strong>Tab / X / 滚轮 换武器</strong><br />
+              F 拾取装备与设施交互 · <strong>G 分解武器</strong> · P / Esc 暂停存档
             </div>
             <div class="guide-card">
-              <h4>📱 横屏触控 & 15层+无尽深渊</h4>
-              竖屏自动旋转 90° 满屏横玩 · 地面武器实时绿升红降对比<br />
-              三幕生态：<strong>1-5石窟 · 6-10熔岩 · 11-15凛冬圣殿</strong>（含专属魔物）<br />
-              探索 <strong>80%</strong> 解锁全图 · 铁匠铺可精炼/重铸/升阶武器<br />
-              通关第 20 层后可直入<strong>♾️ 无尽深渊（第 21 层+）</strong>！
+              <h4>📱 横屏触控 & 20层四幕地牢</h4>
+              竖屏自动旋转 90° 满屏横玩 · 地面武器绿升红降实时对比<br />
+              四幕生态：<strong>1-5石窟 · 6-10熔岩 · 11-15凛冬 · 16-20虚空神殿</strong><br />
+              探索 <strong>80%</strong> 解锁全图 · 通关 20 层后解锁 <strong>♾️ 无尽深渊（21+）</strong>
             </div>
           </div>
 
@@ -3807,14 +3879,16 @@
             <button id="btnContinueRun" class="resume-btn" type="button">▶ 继续上次进度</button>
           </div>
 
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <div class="title-cta-primary">
+            <button id="btnStartGame" class="primary-btn" type="button">举起火把，踏入地牢</button>
+            <button id="btnOpenCoopTitle" class="secondary-btn" style="border-color:#38bdf8; color:#93e4ff;" type="button">🌐 局域网双人联机</button>
+          </div>
+          <div class="title-cta-secondary">
             <button id="btnOpenTalentsTitle" class="secondary-btn" style="border-color:#ff9f1c; color:#ffe699;" type="button">🌟 余烬天赋</button>
             <button id="btnOpenSynergyTitle" class="secondary-btn" style="border-color:#ffd166; color:#ffe699;" type="button">🔗 羁绊图鉴</button>
             <button id="btnOpenAchTitle" class="secondary-btn" style="border-color:#ffd166; color:#fff2a6;" type="button">🏆 成就殿堂</button>
             <button id="btnOpenLeaderboardTitle" class="secondary-btn" style="border-color:#c084fc; color:#e9d5ff;" type="button">📊 英雄榜</button>
-            <button id="btnOpenCoopTitle" class="secondary-btn" style="border-color:#38bdf8; color:#93e4ff;" type="button">🌐 局域网双人联机</button>
             <button id="btnLangTitle" class="secondary-btn" style="border-color:#38bdf8; color:#93e4ff;" type="button">🌐 English</button>
-            <button id="btnStartGame" class="primary-btn" type="button">举起火把，踏入地牢</button>
           </div>
         </div>
       </div>
@@ -4307,7 +4381,7 @@
       "灵魂收割漩涡": "Soul Harvest Vortex", "收割": "Reap",
 
       "余烬地牢": "Ember Dungeon",
-      "余烬地牢 · 15层三幕暗黑像素肉鸽": "Ember Dungeon · 15-Floor Action Roguelike",
+      "余烬地牢 · 20层四幕暗黑像素肉鸽": "Ember Dungeon · 20-Floor Action Roguelike",
       "🔥 余烬地牢": "🔥 Ember Dungeon",
       "🔥 余烬地牢 · EMBER DUNGEON": "🔥 EMBER DUNGEON",
       "15 层三幕史诗地牢 · 三大生态地貌 · 三位专属机制首领": "15-Floor 3-Act Dungeon · 3 Biomes · 3 Signature Bosses",
@@ -4765,7 +4839,7 @@
       "⬇️ 下载原图 PNG": "⬇️ Download PNG", "返回结算 [Esc]": "Back to Summary [Esc]",
       "⚔️ 最终装备双武器": "⚔️ Final Equipped Weapons",
       "纯白板硬核挑战 · 未拾取额外祝福": "Hardcore No-Blessing Run",
-      "《余烬地牢》15层三幕像素实时肉鸽 · 长按海报即可保存分享": "Ember Dungeon · 15-Floor Pixel Roguelike · Long-Press to Save",
+      "《余烬地牢》20层四幕像素实时肉鸽 · 长按海报即可保存分享": "Ember Dungeon · 20-Floor Pixel Roguelike · Long-Press to Save",
       "尚未获得祝福（通关每层石阶即可三选一）": "No blessings yet (Clear floors to pick 1 of 3)",
       "本局未获得额外祝福": "No blessings acquired this run",
       "💾 进度已自动保存": "💾 Progress Auto-Saved",
@@ -6357,28 +6431,28 @@
     function tintRgb(rgb, tier) {
       const [r, g, b] = rgb;
       if (tier === 1) {
-        // 已探索离开火光：深邃幽蓝记忆迷雾，强化明暗层次
-        const lum = r * 0.24 + g * 0.27 + b * 0.33;
+        // 已探索离开火光：通透幽蓝记忆迷雾，强化轮廓辨识度
+        const lum = r * 0.27 + g * 0.30 + b * 0.36;
         return [
-          Math.floor(lum * 0.58),
-          Math.floor(lum * 0.68),
-          Math.min(255, Math.floor(lum * 0.98 + 14))
+          Math.floor(lum * 0.64),
+          Math.floor(lum * 0.74),
+          Math.min(255, Math.floor(lum * 1.04 + 18))
         ];
       }
       if (tier === 2) {
-        // 火把常亮暖石：细腻暖琥珀色温与质感对比
+        // 火把常亮暖石：清晰暖琥珀色温与质感对比
         return [
-          Math.min(255, Math.floor(r * 1.10 + 10)),
-          Math.min(255, Math.floor(g * 1.02 + 4)),
-          Math.floor(b * 0.90)
+          Math.min(255, Math.floor(r * 1.14 + 12)),
+          Math.min(255, Math.floor(g * 1.06 + 6)),
+          Math.floor(b * 0.94)
         ];
       }
       if (tier === 3) {
-        // 贴近火源温暖高光：清透金珀高光
+        // 贴近火源温暖高光：通透金珀高光
         return [
-          Math.min(255, Math.floor(r * 1.32 + 26)),
-          Math.min(255, Math.floor(g * 1.17 + 14)),
-          Math.min(255, Math.floor(b * 0.98 + 4))
+          Math.min(255, Math.floor(r * 1.34 + 28)),
+          Math.min(255, Math.floor(g * 1.20 + 16)),
+          Math.min(255, Math.floor(b * 1.02 + 6))
         ];
       }
       return rgb;
@@ -6387,30 +6461,100 @@
     function makePixelCanvas(gridRows, palette, scale = 2, tier = null) {
       const h = gridRows.length;
       const w = gridRows[0].length;
+      const hd = 2;
+      const cell = scale * hd;
       const cvs = document.createElement("canvas");
-      cvs.width = w * scale;
-      cvs.height = h * scale;
+      cvs.width = w * cell;
+      cvs.height = h * cell;
+      cvs.lw = w * scale;
+      cvs.lh = h * scale;
       const ctx = cvs.getContext("2d");
       ctx.imageSmoothingEnabled = false;
 
-      const resolved = {};
+      const resolvedRgb = {};
       for (const ch in palette) {
         if (palette[ch] === null) {
-          resolved[ch] = null;
+          resolvedRgb[ch] = null;
         } else {
           const base = hexToRgb(palette[ch]);
-          const rgb = tier !== null ? tintRgb(base, tier) : base;
-          resolved[ch] = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+          resolvedRgb[ch] = tier !== null ? tintRgb(base, tier) : base;
         }
       }
 
+      const rgbGrid = Array.from({ length: h }, () => new Array(w));
+      const lumGrid = Array.from({ length: h }, () => new Array(w));
+      let hasAlpha = false;
       for (let y = 0; y < h; y++) {
         const row = gridRows[y];
         for (let x = 0; x < w; x++) {
-          const col = resolved[row[x]];
-          if (col) {
-            ctx.fillStyle = col;
-            ctx.fillRect(x * scale, y * scale, scale, scale);
+          const rgb = resolvedRgb[row[x]] || null;
+          rgbGrid[y][x] = rgb;
+          if (!rgb) {
+            hasAlpha = true;
+            lumGrid[y][x] = null;
+          } else {
+            lumGrid[y][x] = rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114;
+          }
+        }
+      }
+
+      const adjColor = (rgb, d) =>
+        `rgb(${Math.max(0, Math.min(255, rgb[0] + d))},${Math.max(0, Math.min(255, rgb[1] + d))},${Math.max(0, Math.min(255, rgb[2] + d))})`;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const rgb = rgbGrid[y][x];
+          const px = x * cell;
+          const py = y * cell;
+          if (rgb) {
+            ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+            ctx.fillRect(px, py, cell, cell);
+            if (!hasAlpha) {
+              const lum = lumGrid[y][x];
+              const topLum = y > 0 && lumGrid[y - 1][x] !== null ? lumGrid[y - 1][x] : lum;
+              const leftLum = x > 0 && lumGrid[y][x - 1] !== null ? lumGrid[y][x - 1] : lum;
+              const botLum = y < h - 1 && lumGrid[y + 1][x] !== null ? lumGrid[y + 1][x] : lum;
+              const rightLum = x < w - 1 && lumGrid[y][x + 1] !== null ? lumGrid[y][x + 1] : lum;
+              if (lum > topLum + 6) {
+                ctx.fillStyle = adjColor(rgb, 18);
+                ctx.fillRect(px, py, cell, 1);
+              }
+              if (lum > leftLum + 6) {
+                ctx.fillStyle = adjColor(rgb, 14);
+                ctx.fillRect(px, py, 1, cell);
+              }
+              if (lum > botLum + 6) {
+                ctx.fillStyle = adjColor(rgb, -18);
+                ctx.fillRect(px, py + cell - 1, cell, 1);
+              }
+              if (lum > rightLum + 6) {
+                ctx.fillStyle = adjColor(rgb, -14);
+                ctx.fillRect(px + cell - 1, py, 1, cell);
+              }
+              const texHash = (x * 17 + y * 31) % 13;
+              if (texHash === 0) {
+                ctx.fillStyle = adjColor(rgb, 10);
+                ctx.fillRect(px + 1, py + 1, 1, 1);
+              } else if (texHash === 5) {
+                ctx.fillStyle = adjColor(rgb, -10);
+                ctx.fillRect(px + cell - 2, py + cell - 2, 1, 1);
+              }
+            } else {
+              if (y === 0 || !rgbGrid[y - 1][x]) {
+                ctx.fillStyle = adjColor(rgb, 20);
+                ctx.fillRect(px, py, cell, 1);
+              }
+              if (y === h - 1 || !rgbGrid[y + 1][x]) {
+                ctx.fillStyle = adjColor(rgb, -22);
+                ctx.fillRect(px, py + cell - 1, cell, 1);
+              }
+            }
+          } else if (hasAlpha) {
+            ctx.fillStyle = "rgba(10, 8, 18, 0.88)";
+            if (y > 0 && rgbGrid[y - 1][x]) ctx.fillRect(px, py, cell, 1);
+            if (y < h - 1 && rgbGrid[y + 1][x]) ctx.fillRect(px, py + cell - 1, cell, 1);
+            if (x > 0 && rgbGrid[y][x - 1]) ctx.fillRect(px, py, 1, cell);
+            if (x < w - 1 && rgbGrid[y][x + 1]) ctx.fillRect(px + cell - 1, py, 1, cell);
           }
         }
       }
@@ -8586,6 +8730,8 @@
         const c = document.createElement("canvas");
         c.width = srcCanvas.width;
         c.height = srcCanvas.height;
+        c.lw = srcCanvas.lw || srcCanvas.width;
+        c.lh = srcCanvas.lh || srcCanvas.height;
         const x = c.getContext("2d");
         x.imageSmoothingEnabled = false;
         x.drawImage(srcCanvas, 0, 0);
@@ -10540,7 +10686,7 @@
           card.innerHTML = `
             <div class="class-card-head">
               <div class="class-avatar-box" style="border-color:${cls.color}">
-                <canvas width="32" height="32"></canvas>
+                <canvas width="64" height="64"></canvas>
               </div>
               <div>
                 <div class="class-name">${cls.name}</div>
@@ -10558,7 +10704,7 @@
           if (avCvs && spr) {
             const actx = avCvs.getContext("2d");
             actx.imageSmoothingEnabled = false;
-            actx.drawImage(spr, 0, 0, 32, 32);
+            actx.drawImage(spr, 0, 0, 64, 64);
           }
           card.addEventListener("click", () => {
             this.sound.unlock();
@@ -10772,9 +10918,11 @@
       }
 
       _applyCanvasResolution() {
-        const maxDpr = this.qualityMode === "ultra" ? 2.5 : (this.qualityMode === "smooth" ? 1.5 : 2.25);
-        const baseDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-        this.dpr = Math.max(0.70, baseDpr * (this.renderScale || 1));
+        const m = this.qualityMode || "ultra";
+        const maxDpr = m === "ultra" ? 3.0 : (m === "smooth" ? 1.5 : 2.5);
+        const rawDpr = window.devicePixelRatio || 1;
+        const baseDpr = m === "ultra" ? Math.min(Math.max(rawDpr, 1.5), maxDpr) : Math.min(rawDpr, maxDpr);
+        this.dpr = Math.max(0.75, baseDpr * (this.renderScale || 1));
         const cw = Math.max(1, Math.floor(this.viewW * this.dpr));
         const ch = Math.max(1, Math.floor(this.viewH * this.dpr));
         if (this.canvas.width !== cw || this.canvas.height !== ch) {
@@ -10873,12 +11021,12 @@
         this.viewH = Math.max(220, Math.floor(sh));
         this._applyCanvasResolution();
 
-        // 专职横屏像素缩放：兼顾宽阔横向视野与清晰角色像素
+        // 专职横屏像素缩放：整阶对齐像素网格，兼顾清晰锐利度与宽阔视野
         const minSide = Math.min(this.viewW, this.viewH);
-        if (minSide < 340) this.zoom = 0.88;
-        else if (minSide < 440) this.zoom = 0.96;
-        else if (minSide < 640) this.zoom = 1.08;
-        else this.zoom = 1.2;
+        if (minSide < 340) this.zoom = 1.0;
+        else if (minSide < 460) this.zoom = 1.125;
+        else if (minSide < 680) this.zoom = 1.25;
+        else this.zoom = 1.375;
 
         if (this.dom && this.dom.touchLayer) this._syncTouchModeUI();
         if (this.player) {
@@ -13865,8 +14013,8 @@
 
         document.documentElement.lang = this.lang === "en" ? "en" : "zh-CN";
         document.title = this.lang === "en"
-          ? "Ember Dungeon · 15-Floor Pixel Action Roguelike"
-          : "余烬地牢 · 15层三幕暗黑像素肉鸽";
+          ? "Ember Dungeon · 20-Floor 4-Act Pixel Action Roguelike"
+          : "余烬地牢 · 20层四幕暗黑像素肉鸽";
 
         if (this.dom.btnLang) {
           this.dom.btnLang.textContent = this.lang === "en" ? "🌐 中文" : "🌐 EN";
@@ -17277,8 +17425,8 @@
         const heroSpr = this.atlas[`${sum.classDef.spritePrefix}_r_0`] || this.atlas.hero_sonic_r_0;
         if (heroSpr) {
           const sc = 3.2;
-          const dw = Math.round(heroSpr.width * sc);
-          const dh = Math.round(heroSpr.height * sc);
+          const dw = Math.round((heroSpr.lw || heroSpr.width) * sc);
+          const dh = Math.round((heroSpr.lh || heroSpr.height) * sc);
           ctx.drawImage(heroSpr, Math.round(150 - dw / 2), Math.round(370 - dh), dw, dh);
         }
         const mainWep = sum.weapons[0];
@@ -17286,7 +17434,7 @@
           const ws = this.atlas[mainWep.spriteKey] || this.atlas[WEAPON_ARCHETYPES[normalizeWeaponArchetype(mainWep.archetype)].spriteKey];
           if (ws) {
             const wsc = 2.1;
-            ctx.drawImage(ws, 180, 314, Math.round(ws.width * wsc), Math.round(ws.height * wsc));
+            ctx.drawImage(ws, 180, 314, Math.round((ws.lw || ws.width) * wsc), Math.round((ws.lh || ws.height) * wsc));
           }
         }
 
@@ -17441,7 +17589,7 @@
 
         ctx.font = '700 15px "PingFang SC","Microsoft YaHei UI",sans-serif';
         ctx.fillStyle = "#8d84a6";
-        ctx.fillText("《余烬地牢》15层三幕像素实时肉鸽 · 长按海报即可保存分享", W / 2, H - 56);
+        ctx.fillText("《余烬地牢》20层四幕像素实时肉鸽 · 长按海报即可保存分享", W / 2, H - 56);
 
         return c;
       }
@@ -20737,13 +20885,19 @@
         }
         const cvs = this._ftPool.pop() || document.createElement("canvas");
         const g = cvs.getContext("2d");
+        const fs = 2;
         const font = `900 ${size}px "PingFang SC","Microsoft YaHei UI",sans-serif`;
+        g.setTransform(1, 0, 0, 1, 0, 0);
         g.font = font;
         const w = Math.max(16, Math.ceil(g.measureText(label).width) + 10);
         const h = size + 10;
-        if (cvs.width < w) cvs.width = w;
-        else g.clearRect(0, 0, cvs.width, cvs.height);
-        if (cvs.height < h) cvs.height = h;
+        const pw = w * fs;
+        const ph = h * fs;
+        if (cvs.width < pw) cvs.width = pw;
+        if (cvs.height < ph) cvs.height = ph;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, cvs.width, cvs.height);
+        g.setTransform(fs, 0, 0, fs, 0, 0);
         g.font = font;
         g.textAlign = "center";
         g.textBaseline = "middle";
@@ -23058,7 +23212,8 @@
         const heroKey = `${h.classDef.spritePrefix}_${h.facingRight ? "r" : "l"}_${stepFrame}`;
         const heroSpr = this.atlas[heroKey] || this.atlas.hero_knight_r_0;
         if (heroSpr) {
-          ctx.drawImage(heroSpr, Math.round(h.x - heroSpr.width / 2), Math.round(h.y + 11 - heroSpr.height));
+          const hw = heroSpr.lw || heroSpr.width, hh = heroSpr.lh || heroSpr.height;
+          ctx.drawImage(heroSpr, Math.round(h.x - hw / 2), Math.round(h.y + 11 - hh), hw, hh);
         }
 
         const syncW = h._syncWeapon || (h.getActiveWeapon ? h.getActiveWeapon() : null);
@@ -23066,6 +23221,7 @@
           const arch = WEAPON_ARCHETYPES[normalizeWeaponArchetype(syncW.archetype)] || WEAPON_ARCHETYPES.greatsword;
           const wepSpr = this.atlas[syncW.spriteKey] || this.atlas[arch.spriteKey];
           if (wepSpr) {
+            const ww = wepSpr.lw || wepSpr.width, wh = wepSpr.lh || wepSpr.height;
             const ang = h.aimAngle || 0;
             const flipY = Math.cos(ang) < 0 ? -1 : 1;
             const rec = (h.weaponRecoil || 0) * 4.5;
@@ -23073,7 +23229,7 @@
             ctx.translate(Math.round(h.x + Math.cos(ang) * (7 - rec)), Math.round(h.y - 1 + Math.sin(ang) * (5 - rec)));
             ctx.rotate(ang);
             ctx.scale(1, flipY);
-            ctx.drawImage(wepSpr, -6, -Math.round(wepSpr.height / 2));
+            ctx.drawImage(wepSpr, -6, -Math.round(wh / 2), ww, wh);
             ctx.restore();
           }
         }
@@ -23135,7 +23291,7 @@
             const lt = lmRow[tx];
             if (lt === 0) continue;
             const sprite = tileLUT[(gridRow[tx] << 2) | lt];
-            if (sprite) ctx.drawImage(sprite, tx * TILE, ty * TILE);
+            if (sprite) ctx.drawImage(sprite, tx * TILE, ty * TILE, TILE, TILE);
           }
         }
 
@@ -23181,7 +23337,7 @@
             if (sp.tx < x0 || sp.tx > x1 || sp.ty < y0 || sp.ty > y1) continue;
             if (this.lightMap[sp.ty][sp.tx] >= 1) {
               const spr = this.atlas[`trap_spike_${sp.state}`] || this.atlas.trap_spike_idle;
-              ctx.drawImage(spr, sp.tx * TILE, sp.ty * TILE);
+              ctx.drawImage(spr, sp.tx * TILE, sp.ty * TILE, TILE, TILE);
             }
           }
         }
@@ -23190,7 +23346,7 @@
             if (lv.tx < x0 || lv.tx > x1 || lv.ty < y0 || lv.ty > y1) continue;
             if (this.lightMap[lv.ty][lv.tx] >= 1) {
               const spr = this.atlas[`hazard_lava_${lv.state}`] || this.atlas.hazard_lava_idle;
-              ctx.drawImage(spr, lv.tx * TILE, lv.ty * TILE);
+              ctx.drawImage(spr, lv.tx * TILE, lv.ty * TILE, TILE, TILE);
             }
           }
         }
@@ -23198,7 +23354,7 @@
           for (const ip of this.floorData.icePatches) {
             if (ip.tx < x0 || ip.tx > x1 || ip.ty < y0 || ip.ty > y1) continue;
             if (this.lightMap[ip.ty][ip.tx] >= 1) {
-              ctx.drawImage(this.atlas.hazard_ice, ip.tx * TILE, ip.ty * TILE);
+              ctx.drawImage(this.atlas.hazard_ice, ip.tx * TILE, ip.ty * TILE, TILE, TILE);
             }
           }
         }
@@ -23346,7 +23502,8 @@
           if (lt >= 1) {
             const wx = tx * TILE + 16;
             const wy = ty * TILE + 20;
-            ctx.drawImage(torchSprite, Math.round(wx - torchSprite.width / 2), Math.round(wy - torchSprite.height / 2));
+            const tsw = torchSprite.lw || torchSprite.width, tsh = torchSprite.lh || torchSprite.height;
+            ctx.drawImage(torchSprite, Math.round(wx - tsw / 2), Math.round(wy - tsh / 2), tsw, tsh);
             if (lt >= 2 && this.qualityTier >= 1) {
               ctx.globalCompositeOperation = "lighter";
               this._drawGlow(ctx, "sconce_" + curBiome, wx, wy - 2, flickerR, scInner, scMid);
@@ -23379,7 +23536,8 @@
             // 商人精灵
             const mFrame = Math.floor(Math.max(0, this.elapsed) * 2.6) & 1;
             const mSpr = this.atlas[`npc_merchant_${mFrame}`] || this.atlas.npc_merchant_0;
-            ctx.drawImage(mSpr, Math.round(sh.x - mSpr.width / 2), Math.round(sh.y + 8 - mSpr.height));
+            const mw = mSpr.lw || mSpr.width, mh = mSpr.lh || mSpr.height;
+            ctx.drawImage(mSpr, Math.round(sh.x - mw / 2), Math.round(sh.y + 8 - mh), mw, mh);
 
             // 靠近时在头顶浮现标签
             if (Math.hypot(sh.x - this.player.x, sh.y - this.player.y) <= 95) {
@@ -23412,7 +23570,8 @@
             const aSpr = al.used
               ? this.atlas.prop_altar_used
               : (this.atlas[`prop_altar_${Math.floor(Math.max(0, this.elapsed) * 3.0) & 1}`] || this.atlas.prop_altar_0);
-            ctx.drawImage(aSpr, Math.round(al.x - aSpr.width / 2), Math.round(al.y + 12 - aSpr.height));
+            const aw = aSpr.lw || aSpr.width, ah = aSpr.lh || aSpr.height;
+            ctx.drawImage(aSpr, Math.round(al.x - aw / 2), Math.round(al.y + 12 - ah), aw, ah);
 
             if (!al.used && Math.hypot(al.x - this.player.x, al.y - this.player.y) <= 95) {
               this._drawFacilityPrompt(ctx, al.x, al.y - 36, "🩸 血祭坛 [F]", "#ff5c77", 5.0);
@@ -23435,7 +23594,8 @@
             const cSpr = cf.used
               ? this.atlas.prop_campfire_out
               : (this.atlas[`prop_campfire_${Math.floor(Math.max(0, this.elapsed) * 6.0) & 1}`] || this.atlas.prop_campfire_0);
-            ctx.drawImage(cSpr, Math.round(cf.x - cSpr.width / 2), Math.round(cf.y + 12 - cSpr.height));
+            const cw = cSpr.lw || cSpr.width, ch2 = cSpr.lh || cSpr.height;
+            ctx.drawImage(cSpr, Math.round(cf.x - cw / 2), Math.round(cf.y + 12 - ch2), cw, ch2);
             if (!cf.used && Math.hypot(cf.x - this.player.x, cf.y - this.player.y) <= 95) {
               this._drawFacilityPrompt(ctx, cf.x, cf.y - 28, "🔥 休整篝火 [F]", "#ffba49", 4.5);
             }
@@ -23458,7 +23618,8 @@
             const pSpr = ch.state === "active"
               ? this.atlas.prop_challenge_active
               : (ch.state === "done" ? this.atlas.prop_challenge_done : this.atlas.prop_challenge_idle);
-            ctx.drawImage(pSpr, Math.round(ch.x - pSpr.width / 2), Math.round(ch.y + 12 - pSpr.height));
+            const pw = pSpr.lw || pSpr.width, ph = pSpr.lh || pSpr.height;
+            ctx.drawImage(pSpr, Math.round(ch.x - pw / 2), Math.round(ch.y + 12 - ph), pw, ph);
 
             if (ch.state === "idle" && Math.hypot(ch.x - this.player.x, ch.y - this.player.y) <= 98) {
               this._drawFacilityPrompt(ctx, ch.x, ch.y - 36, "⚔️ 试炼挑战碑 [F]", "#e0aaff", 4.8);
@@ -23479,7 +23640,8 @@
 
             const fFrame = Math.floor(Math.max(0, this.elapsed) * 5.0) & 1;
             const fSpr = this.atlas[`prop_forge_${fFrame}`] || this.atlas.prop_forge_0;
-            ctx.drawImage(fSpr, Math.round(fg.x - fSpr.width / 2), Math.round(fg.y + 14 - fSpr.height));
+            const fw = fSpr.lw || fSpr.width, fh = fSpr.lh || fSpr.height;
+            ctx.drawImage(fSpr, Math.round(fg.x - fw / 2), Math.round(fg.y + 14 - fh), fw, fh);
 
             if (Math.hypot(fg.x - this.player.x, fg.y - this.player.y) <= 95) {
               this._drawFacilityPrompt(ctx, fg.x, fg.y - 34, "⚒️ 铁匠铺 [F]", "#ffb347", 4.5);
@@ -23499,7 +23661,8 @@
               ctx.restore();
             }
             const cImg = cc.opened ? this.atlas.chest_cursed_open : this.atlas.chest_cursed_closed;
-            ctx.drawImage(cImg, Math.round(cc.x - cImg.width / 2), Math.round(cc.y - cImg.height / 2));
+            const ccw = cImg.lw || cImg.width, cch = cImg.lh || cImg.height;
+            ctx.drawImage(cImg, Math.round(cc.x - ccw / 2), Math.round(cc.y - cch / 2), ccw, cch);
             if (!cc.opened && Math.hypot(cc.x - this.player.x, cc.y - this.player.y) <= 88) {
               this._drawFacilityPrompt(ctx, cc.x, cc.y - 22, "☠️ 诅咒宝箱 [F]", "#e0aaff", 5.2);
             }
@@ -23599,7 +23762,8 @@
           const tx = Math.floor(ch.x / TILE), ty = Math.floor(ch.y / TILE);
           if (tx >= 0 && tx < MAP_W && ty >= 0 && ty < MAP_H && this.lightMap[ty][tx] >= 1) {
             const img = ch.opened ? this.atlas.chest_open : this.atlas.chest_closed;
-            ctx.drawImage(img, Math.round(ch.x - img.width / 2), Math.round(ch.y - img.height / 2));
+            const cw = img.lw || img.width, ch2 = img.lh || img.height;
+            ctx.drawImage(img, Math.round(ch.x - cw / 2), Math.round(ch.y - ch2 / 2), cw, ch2);
           }
         }
 
@@ -23626,7 +23790,8 @@
             }
             const spr = this.atlas[`prop_${pr.kind}`];
             if (spr) {
-              ctx.drawImage(spr, Math.round(pr.x - spr.width / 2), Math.round(pr.y + 9 - spr.height));
+              const sw = spr.lw || spr.width, sh = spr.lh || spr.height;
+              ctx.drawImage(spr, Math.round(pr.x - sw / 2), Math.round(pr.y + 9 - sh), sw, sh);
             }
             if (pr.hitFlash > 0) {
               ctx.strokeStyle = "#ffffff";
@@ -23697,10 +23862,11 @@
             ctx.stroke();
 
             if (wSpr) {
-              ctx.drawImage(wSpr, Math.round(pk.x - wSpr.width / 2), Math.round(pk.y - wSpr.height / 2 + bob - 3));
+              const ww = wSpr.lw || wSpr.width, wh = wSpr.lh || wSpr.height;
+              ctx.drawImage(wSpr, Math.round(pk.x - ww / 2), Math.round(pk.y - wh / 2 + bob - 3), ww, wh);
             }
 
-            // 玩家靠近时浮现清晰的双行武器浮标（离屏贴图缓存，零每帧 measureText/字符串拼接）
+            // 玩家靠近时浮现清晰的双行武器浮标（2× HiDPI 离屏贴图缓存，零每帧 measureText/字符串拼接）
             const pdx = pk.x - this.player.x, pdy = pk.y - this.player.y;
             if (pdx * pdx + pdy * pdy <= 88 * 88) {
               const curW = this.player.getActiveWeapon();
@@ -23714,15 +23880,19 @@
                 const subStr = tr(formatWeaponAffixText(w));
                 const tc = (pk._tipCvs instanceof HTMLCanvasElement) ? pk._tipCvs : (pk._tipCvs = document.createElement("canvas"));
                 const tg = tc.getContext("2d");
+                const ts = 2;
                 tg.font = '900 11px "PingFang SC","Microsoft YaHei UI",sans-serif';
                 const wTitle = tg.measureText(titleStr).width;
                 const wCmp = cmpStr ? tg.measureText(cmpStr).width : 0;
                 tg.font = '700 9.5px "PingFang SC","Microsoft YaHei UI",sans-serif';
                 const wSub = tg.measureText(subStr).width;
                 const tw = Math.ceil(Math.max(wTitle + wCmp, wSub) + 20);
-                tc.width = tw;
-                tc.height = 34;
-                tg.fillStyle = "rgba(12, 9, 22, 0.90)";
+                tc.width = tw * ts;
+                tc.height = 34 * ts;
+                tc._lw = tw;
+                tc._lh = 34;
+                tg.setTransform(ts, 0, 0, ts, 0, 0);
+                tg.fillStyle = "rgba(12, 9, 22, 0.92)";
                 tg.fillRect(1, 1, tw - 2, 30);
                 tg.strokeStyle = rDef.color;
                 tg.lineWidth = 1.5;
@@ -23742,11 +23912,14 @@
                 tg.fillStyle = "#e2dbf5";
                 tg.fillText(subStr, tw / 2, 23);
               }
-              ctx.drawImage(pk._tipCvs, Math.round(pk.x - pk._tipCvs.width / 2), Math.round(pk.y - 47 + bob * 0.4));
+              const lw = pk._tipCvs._lw || pk._tipCvs.width;
+              const lh = pk._tipCvs._lh || pk._tipCvs.height;
+              ctx.drawImage(pk._tipCvs, Math.round(pk.x - lw / 2), Math.round(pk.y - 47 + bob * 0.4), lw, lh);
             }
           } else if (this.lightMap[ty][tx] >= 2) {
             const img = this.atlas.potion;
-            ctx.drawImage(img, Math.round(pk.x - img.width / 2), Math.round(pk.y - img.height / 2 + bob));
+            const pw = img.lw || img.width, ph = img.lh || img.height;
+            ctx.drawImage(img, Math.round(pk.x - pw / 2), Math.round(pk.y - ph / 2 + bob), pw, ph);
           }
         }
 
@@ -23861,7 +24034,8 @@
             ctx.globalAlpha = 0.74;
           }
           const drawSpr = (e.hitFlash > 0 && this.atlas["flash_" + sprKey]) ? this.atlas["flash_" + sprKey] : spr;
-          ctx.drawImage(drawSpr, Math.round(e.x - drawSpr.width / 2), Math.round(e.y + e.r * 0.72 - drawSpr.height + hoverY));
+          const dw = drawSpr.lw || drawSpr.width, dh = drawSpr.lh || drawSpr.height;
+          ctx.drawImage(drawSpr, Math.round(e.x - dw / 2), Math.round(e.y + e.r * 0.72 - dh + hoverY), dw, dh);
           if (e.staggerT > 0) {
             for (let si = 0; si < 3; si++) {
               const sa = this.elapsed * 6.5 + (si * Math.PI * 2) / 3;
@@ -24001,7 +24175,8 @@
             if (!spr) continue;
             ctx.save();
             ctx.globalAlpha = (ai.t / ai.maxT) * 0.42;
-            ctx.drawImage(spr, Math.round(ai.x - spr.width / 2), Math.round(ai.y + 11 - spr.height));
+            const aw = spr.lw || spr.width, ah = spr.lh || spr.height;
+            ctx.drawImage(spr, Math.round(ai.x - aw / 2), Math.round(ai.y + 11 - ah), aw, ah);
             ctx.restore();
           }
         }
@@ -24103,13 +24278,15 @@
           const heroKey = `${prefix}_${p.facingRight ? "r" : "l"}_${stepFrame}`;
           const heroSpr = this.atlas[heroKey] || this.atlas.hero_sonic_r_0;
           const hopY = isMoving ? -Math.abs(Math.sin(p.walkTime * 13.5)) * 2.5 : 0;
-          ctx.drawImage(heroSpr, Math.round(p.x - heroSpr.width / 2), Math.round(p.y + 11 - heroSpr.height + hopY));
+          const hsw = heroSpr.lw || heroSpr.width, hsh = heroSpr.lh || heroSpr.height;
+          ctx.drawImage(heroSpr, Math.round(p.x - hsw / 2), Math.round(p.y + 11 - hsh + hopY), hsw, hsh);
 
           // 怪猎 14 大武器专属动作演出（挥砍摆动 / 直线突刺 / 双刃乱舞 / 持弩后坐力）
           const actWep = p.getActiveWeapon();
           const actArch = WEAPON_ARCHETYPES[normalizeWeaponArchetype(actWep.archetype)];
           const wep = this.atlas[actWep.spriteKey] || this.atlas[actArch.spriteKey];
           if (wep) {
+            const ww = wep.lw || wep.width, wh = wep.lh || wep.height;
             const ang = p.aimAngle;
             const flipY = Math.cos(ang) < 0 ? -1 : 1;
             const mot = actArch.motion || "swing";
@@ -24134,12 +24311,12 @@
             ctx.translate(Math.round(holdX), Math.round(holdY));
             ctx.rotate(ang + swingOffset);
             ctx.scale(1, flipY);
-            ctx.drawImage(wep, -6, -Math.round(wep.height / 2));
+            ctx.drawImage(wep, -6, -Math.round(wh / 2), ww, wh);
             if (p.weaponRecoil > 0.55) {
               ctx.fillStyle = actWep.accent || p.classDef.accent;
-              ctx.fillRect(wep.width - 6, -4, 4, 8);
+              ctx.fillRect(ww - 6, -4, 4, 8);
               ctx.fillStyle = "#ffffff";
-              ctx.fillRect(wep.width - 5, -2, 3, 4);
+              ctx.fillRect(ww - 5, -2, 3, 4);
             }
             ctx.restore();
           }
@@ -24645,15 +24822,15 @@
         for (const nt of this.musicNotes) {
           if (nt.x < vxMin || nt.x > vxMax || nt.y < vyMin || nt.y > vyMax) continue;
           ctx.globalAlpha = Math.min(1, nt.t / nt.maxT * 1.4);
-          if (nt.spr) ctx.drawImage(nt.spr, Math.round(nt.x - 11), Math.round(nt.y - 11));
+          if (nt.spr) ctx.drawImage(nt.spr, Math.round(nt.x - 11), Math.round(nt.y - 11), nt.spr.lw || nt.spr.width, nt.spr.lh || nt.spr.height);
         }
         ctx.globalAlpha = 1;
 
-        // 14. 伤害飘字（离屏池化贴图极速绘制，零每帧描边矢量光栅化）
+        // 14. 伤害飘字（2× HiDPI 离屏池化贴图极速绘制，零每帧描边矢量光栅化）
         for (const ft of this.floatTexts) {
           if (ft.x < vxMin || ft.x > vxMax || ft.y < vyMin || ft.y > vyMax) continue;
           ctx.globalAlpha = Math.min(1, ft.t * 1.5);
-          if (ft.cvs) ctx.drawImage(ft.cvs, Math.round(ft.x - ft.w / 2), Math.round(ft.y - ft.h / 2));
+          if (ft.cvs) ctx.drawImage(ft.cvs, 0, 0, ft.w * 2, ft.h * 2, Math.round(ft.x - ft.w / 2), Math.round(ft.y - ft.h / 2), ft.w, ft.h);
         }
         ctx.globalAlpha = 1;
 
@@ -24965,25 +25142,25 @@
         c.height = 216;
         const gctx = c.getContext("2d");
         const outerR = Math.hypot(c.width, c.height) * 0.56;
-        const innerR = key === "lowhp" ? outerR * 0.30 : outerR * 0.40;
+        const innerR = key === "lowhp" ? outerR * 0.34 : outerR * 0.48;
         const midCol = key === "lowhp"
           ? "rgba(200, 24, 52, 0.16)"
           : key === "lava"
-          ? "rgba(58, 16, 10, 0.14)"
+          ? "rgba(58, 16, 10, 0.08)"
           : key === "frost"
-          ? "rgba(10, 28, 52, 0.14)"
+          ? "rgba(10, 28, 52, 0.08)"
           : key === "void"
-          ? "rgba(38, 14, 68, 0.16)"
-          : "rgba(10, 14, 24, 0.12)";
+          ? "rgba(38, 14, 68, 0.09)"
+          : "rgba(10, 14, 24, 0.07)";
         const col = key === "lowhp"
           ? "rgba(230, 57, 70, 0.42)"
           : key === "lava"
-          ? "rgba(46, 10, 6, 0.38)"
+          ? "rgba(46, 10, 6, 0.25)"
           : key === "frost"
-          ? "rgba(6, 18, 38, 0.38)"
+          ? "rgba(6, 18, 38, 0.25)"
           : key === "void"
-          ? "rgba(22, 8, 46, 0.40)"
-          : "rgba(6, 5, 14, 0.36)";
+          ? "rgba(22, 8, 46, 0.28)"
+          : "rgba(6, 5, 14, 0.24)";
         const grad = gctx.createRadialGradient(c.width / 2, c.height / 2, innerR, c.width / 2, c.height / 2, outerR);
         grad.addColorStop(0, "rgba(0,0,0,0)");
         grad.addColorStop(0.62, midCol);

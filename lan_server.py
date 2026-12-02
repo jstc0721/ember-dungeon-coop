@@ -18,7 +18,31 @@ import time
 WS_MAGIC = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_PATH = os.path.join(BASE_DIR, "ember_dungeon_coop.html")
+LEADERBOARD_PATH = os.path.join(BASE_DIR, "leaderboard.json")
 _HTML_CACHE = {"mtime": None, "raw": None, "gz": None}
+
+
+def _load_leaderboard():
+    try:
+        if os.path.isfile(LEADERBOARD_PATH):
+            with open(LEADERBOARD_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, list):
+                return data[:20]
+    except Exception:
+        pass
+    return []
+
+
+def _save_leaderboard(entries):
+    try:
+        with open(LEADERBOARD_PATH, "w", encoding="utf-8") as f:
+            json.dump(entries[:20], f, ensure_ascii=False)
+    except Exception:
+        pass
+
+
+LEADERBOARD = _load_leaderboard()
 
 
 def _get_html_payload(accept_gzip=False):
@@ -471,7 +495,62 @@ async def handle_client(reader, writer, server_port):
                         continue
                     await handle_ws_json(conn, msg)
         else:
-            if method not in ("GET", "HEAD"):
+            if method == "OPTIONS":
+                await send_http_response(
+                    writer,
+                    "204 No Content",
+                    None,
+                    b"",
+                    extra_headers=[
+                        "Access-Control-Allow-Methods: GET, POST, HEAD, OPTIONS",
+                        "Access-Control-Allow-Headers: Content-Type",
+                    ],
+                    head_only=True,
+                )
+            elif path == "/api/leaderboard" and method == "POST":
+                try:
+                    clen = int(headers.get("content-length", "0"))
+                except ValueError:
+                    clen = 0
+                if clen <= 0 or clen > 8192:
+                    await send_http_response(writer, "400 Bad Request", "application/json", b'{"ok":false}')
+                else:
+                    raw_body = await asyncio.wait_for(reader.readexactly(clen), timeout=5.0)
+                    try:
+                        item = json.loads(raw_body.decode("utf-8"))
+                    except Exception:
+                        item = None
+                    if not isinstance(item, dict):
+                        await send_http_response(writer, "400 Bad Request", "application/json", b'{"ok":false}')
+                    else:
+                        clean = {
+                            "victory": bool(item.get("victory")),
+                            "floorNum": max(1, min(999, int(item.get("floorNum") or 1))),
+                            "classId": str(item.get("classId") or "sonic")[:24],
+                            "className": str(item.get("className") or "冒险者")[:24],
+                            "diff": str(item.get("diff") or "normal")[:16],
+                            "diffLabel": str(item.get("diffLabel") or "标准")[:16],
+                            "kills": max(0, min(99999, int(item.get("kills") or 0))),
+                            "bossKills": max(0, min(999, int(item.get("bossKills") or 0))),
+                            "damage": max(0, min(99999999, int(item.get("damage") or 0))),
+                            "coop": bool(item.get("coop")),
+                            "date": str(item.get("date") or "")[:16],
+                        }
+                        LEADERBOARD.append(clean)
+                        LEADERBOARD.sort(
+                            key=lambda e: (1 if e["victory"] else 0, e["floorNum"], e["damage"]),
+                            reverse=True,
+                        )
+                        del LEADERBOARD[20:]
+                        _save_leaderboard(LEADERBOARD)
+                        payload = json.dumps({"ok": True, "entries": LEADERBOARD}, ensure_ascii=False).encode("utf-8")
+                        await send_http_response(writer, "200 OK", "application/json; charset=utf-8", payload)
+            elif path == "/api/leaderboard" and method in ("GET", "HEAD"):
+                payload = json.dumps({"ok": True, "entries": LEADERBOARD}, ensure_ascii=False).encode("utf-8")
+                await send_http_response(
+                    writer, "200 OK", "application/json; charset=utf-8", payload, head_only=(method == "HEAD")
+                )
+            elif method not in ("GET", "HEAD"):
                 await send_http_response(writer, "405 Method Not Allowed", "text/plain", b"Method Not Allowed")
             elif path in ("/health", "/healthz"):
                 payload = json.dumps(

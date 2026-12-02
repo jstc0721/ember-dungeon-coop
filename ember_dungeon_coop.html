@@ -14,9 +14,9 @@
   <meta name="x5-page-mode" content="app" />
   <meta name="theme-color" content="#08070c" />
   <meta name="format-detection" content="telephone=no, email=no" />
-  <meta property="og:title" content="余烬地牢 · 15层三幕像素实时肉鸽" />
-  <meta property="og:description" content="5大像素职业 · 18种武器专属战技 · 3大生态地貌 · 3位专属机制首领 · 手机微信与电脑双端即开即玩" />
-  <title>余烬地牢 · 15层三幕暗黑像素肉鸽</title>
+  <meta property="og:title" content="余烬地牢 · 20层四幕像素实时肉鸽" />
+  <meta property="og:description" content="7大像素职业 · 18种武器专属战技 · 4大生态地貌 · 4位专属机制首领 · 手机微信与电脑双端即开即玩" />
+  <title>余烬地牢 · 20层四幕暗黑像素肉鸽</title>
   <style>
     /* =========================================================================
        全局暗黑地牢主题样式与移动端满屏防滚动布局
@@ -961,7 +961,7 @@
 
     .class-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
       gap: 7px;
       margin-bottom: 14px;
     }
@@ -2469,6 +2469,68 @@
       color: #ffe699;
     }
 
+    #coopUltWrap {
+      display: none;
+      width: 196px;
+      pointer-events: auto;
+    }
+
+    #coopUltWrap.visible {
+      display: block;
+    }
+
+    .coop-ult-btn {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      background: rgba(20, 14, 38, 0.90);
+      color: #e9d5ff;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .coop-ult-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .coop-ult-btn.ready {
+      border-color: #ffd166;
+      color: #ffe66d;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.85), rgba(245, 158, 11, 0.78));
+      box-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(26, 20, 42, 0.85);
+      border: 1px solid #3a2e58;
+      font-size: 12px;
+      color: #e6dcf7;
+    }
+
+    .lb-row.top1 {
+      border-color: #ffd166;
+      background: rgba(54, 38, 20, 0.72);
+    }
+
     .coop-qr-wrap {
       display: flex;
       flex-direction: column;
@@ -3239,7 +3301,7 @@
     body.compact-landscape .record-cell span { font-size: 10px; }
     body.compact-landscape .record-cell strong { font-size: 13px; }
     body.compact-landscape .class-section-title { font-size: 11px; margin: 2px 0 5px; }
-    body.compact-landscape .class-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 7px; }
+    body.compact-landscape .class-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 7px; }
     body.compact-landscape .class-card { padding: 6px 6px; gap: 3px; border-radius: 9px; }
     body.compact-landscape .class-avatar-box { width: 28px; height: 28px; }
     body.compact-landscape .class-avatar-box canvas { width: 26px; height: 26px; }
@@ -3554,6 +3616,9 @@
           <button id="btnPingShop" class="coop-ping-btn" type="button">🛍️商店</button>
           <button id="btnPingLoot" class="coop-ping-btn" type="button">🎁武器</button>
         </div>
+        <div id="coopUltWrap">
+          <button id="btnCoopUlt" class="coop-ult-btn" type="button" disabled>⚡ 双星奥义 0% [U]</button>
+        </div>
         <div id="miniObjCard" class="mini-info-card">本层剩余魔物：0</div>
         <div id="miniSkillCard" class="mini-info-card">
           [Space] 冲刺：<span id="cdDashTxt" class="cd-ready">就绪</span><br />
@@ -3677,7 +3742,7 @@
       <div id="titleModal" class="modal-backdrop open">
         <div class="modal-box">
           <h1 class="modal-title">🔥 余烬地牢 · EMBER DUNGEON</h1>
-          <p class="modal-sub">15 层三幕史诗地牢 · 三大生态地貌 · 三位专属机制首领</p>
+          <p class="modal-sub">20 层四幕史诗地牢 · 四大生态地貌 · 四位专属机制首领</p>
 
           <div class="record-strip record-strip-4">
             <div class="record-cell">
@@ -3698,7 +3763,7 @@
             </div>
           </div>
 
-          <div class="class-section-title">🎭 选择你的出战职业（5 大特色职业 · 武器专精各异）</div>
+          <div class="class-section-title">🎭 选择你的出战职业（7 大特色职业 · 武器专精各异）</div>
           <div id="classGrid" class="class-grid"></div>
 
           <div class="diff-section-head">
@@ -3730,7 +3795,7 @@
               竖屏自动旋转 90° 满屏横玩 · 地面武器实时绿升红降对比<br />
               三幕生态：<strong>1-5石窟 · 6-10熔岩 · 11-15凛冬圣殿</strong>（含专属魔物）<br />
               探索 <strong>80%</strong> 解锁全图 · 铁匠铺可精炼/重铸/升阶武器<br />
-              通关第 15 层后可直入<strong>♾️ 无尽深渊（第 16 层+）</strong>！
+              通关第 20 层后可直入<strong>♾️ 无尽深渊（第 21 层+）</strong>！
             </div>
           </div>
 
@@ -3746,6 +3811,7 @@
             <button id="btnOpenTalentsTitle" class="secondary-btn" style="border-color:#ff9f1c; color:#ffe699;" type="button">🌟 余烬天赋</button>
             <button id="btnOpenSynergyTitle" class="secondary-btn" style="border-color:#ffd166; color:#ffe699;" type="button">🔗 羁绊图鉴</button>
             <button id="btnOpenAchTitle" class="secondary-btn" style="border-color:#ffd166; color:#fff2a6;" type="button">🏆 成就殿堂</button>
+            <button id="btnOpenLeaderboardTitle" class="secondary-btn" style="border-color:#c084fc; color:#e9d5ff;" type="button">📊 英雄榜</button>
             <button id="btnOpenCoopTitle" class="secondary-btn" style="border-color:#38bdf8; color:#93e4ff;" type="button">🌐 局域网双人联机</button>
             <button id="btnLangTitle" class="secondary-btn" style="border-color:#38bdf8; color:#93e4ff;" type="button">🌐 English</button>
             <button id="btnStartGame" class="primary-btn" type="button">举起火把，踏入地牢</button>
@@ -3806,6 +3872,7 @@
           <p id="buildStatsLine" class="modal-sub"></p>
           <div id="buildRelicList" class="relic-list"></div>
           <div class="shop-footer">
+            <button id="btnSendGold" class="secondary-btn" style="display:none; border-color:#ffd166; color:#ffe66d;" type="button">💰 转赠 30 金给队友</button>
             <button id="btnDropOffhand" class="secondary-btn" style="display:none; border-color:#74e4ff; color:#bfefff;" type="button">🎁 丢弃副手给队友</button>
             <button id="btnBuildSynergy" class="secondary-btn" style="border-color:#ffd166; color:#ffe699;" type="button">🔗 查看羁绊配方图鉴</button>
             <button id="btnCloseBuild" class="primary-btn" type="button">返回地牢</button>
@@ -4115,6 +4182,19 @@
           <div class="shop-footer">
             <button id="btnResetTalents" class="secondary-btn" type="button">♻️ 重置并返还全部魂火</button>
             <button id="btnCloseTalents" class="primary-btn" style="padding:10px 24px; font-size:14px;" type="button">返回 [Esc]</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 地牢英雄排行榜弹窗 ==================== -->
+      <div id="leaderboardModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:600px; border-color:#c084fc;">
+          <h2 class="modal-title" style="color:#e9d5ff;">📊 余烬地牢 · 英雄排行榜</h2>
+          <p class="modal-sub">展示联机云端荣耀战绩与本地历史最高突破纪录</p>
+          <div id="lbList" class="lb-list"></div>
+          <div class="shop-footer">
+            <button id="btnRefreshLeaderboard" class="secondary-btn" type="button">🔄 刷新榜单</button>
+            <button id="btnCloseLeaderboard" class="primary-btn" style="padding:9px 22px; font-size:13.5px;" type="button">返回 [Esc]</button>
           </div>
         </div>
       </div>
@@ -5111,7 +5191,7 @@
     const MAP_W = 56;
     const MAP_H = 42;
     const BOSS_INTERVAL = 5;
-    const MAX_FLOORS = 15;
+    const MAX_FLOORS = 20;
 
     function isBossFloor(floorNum) {
       return floorNum > 0 && floorNum % BOSS_INTERVAL === 0;
@@ -5139,7 +5219,8 @@
       const mod = ((Math.max(1, floorNum) - 1) % MAX_FLOORS) + 1;
       if (mod <= 5) return "cavern";
       if (mod <= 10) return "lava";
-      return "frost";
+      if (mod <= 15) return "frost";
+      return "void";
     }
 
     const ACHIEVEMENT_DEFS = [
@@ -5151,9 +5232,13 @@
       { id: "combo_25",     icon: "🔥", name: "无双连击",   reward: 12, desc: "单次战斗达成 25 连击以上。" },
       { id: "boss_slayer",  icon: "🐺", name: "初斩巨狼",   reward: 15, desc: "击败任意一位地牢首领。" },
       { id: "flawless_boss",icon: "🛡️", name: "无伤弑王",   reward: 25, desc: "在首领层未受到任何伤害的情况下击败首领。" },
-      { id: "clear_15",     icon: "👑", name: "烬火重燃",   reward: 30, desc: "通关第 15 层击败终焉首领「白冠统领」。" },
+      { id: "clear_15",     icon: "👑", name: "白冠陨落",   reward: 30, desc: "在第 15 层击败圣殿首领「白冠统领」。" },
+      { id: "void_conqueror", icon: "⚡", name: "虚空破晓", reward: 40, desc: "通关第 20 层击败终极首领「虚空雷霆主宰」。" },
       { id: "synergy_awaken", icon: "🌟", name: "羁绊觉醒", reward: 18, desc: "集齐双核心祝福并解锁一次金色【羁绊进化】。" },
-      { id: "abyss_walker", icon: "♾️", name: "深渊行者",   reward: 25, desc: "踏入 15 层之后的无尽深渊（抵达第 16 层+）。" }
+      { id: "abyss_walker", icon: "♾️", name: "深渊行者",   reward: 25, desc: "踏入 20 层之后的无尽深渊（抵达第 21 层+）。" },
+      { id: "coop_first_clear", icon: "🤝", name: "并肩弑王", reward: 20, desc: "双人联机模式下协力击败任意首领。" },
+      { id: "coop_dual_ult", icon: "🌌", name: "双星终焉", reward: 22, desc: "双人联机累计充能并释放一次「双人合体奥义」。" },
+      { id: "coop_gold_share", icon: "💰", name: "患难与共", reward: 15, desc: "联机模式下向队友转赠金币或丢出副手武器。" }
     ];
 
     const DIFFICULTY_DEFS = {
@@ -5200,7 +5285,8 @@
     const BIOME_INFO = {
       cavern: { id: "cavern", tag: "🌿石窟", name: "幽暗石窟", miniFloor: "#6a6085", miniWall: "#3b344f", miniDim: "#262134" },
       lava:   { id: "lava",   tag: "🔥熔岩", name: "熔岩地窖", miniFloor: "#8c4a3e", miniWall: "#4a2528", miniDim: "#361c20" },
-      frost:  { id: "frost",  tag: "❄️冰渊", name: "白冠圣殿", miniFloor: "#4f7fa8", miniWall: "#273f5c", miniDim: "#1c2d42" }
+      frost:  { id: "frost",  tag: "❄️冰渊", name: "白冠圣殿", miniFloor: "#4f7fa8", miniWall: "#273f5c", miniDim: "#1c2d42" },
+      void:   { id: "void",   tag: "🌌虚空", name: "虚空雷霆神殿", miniFloor: "#6d4c9e", miniWall: "#311e52", miniDim: "#201338" }
     };
 
     const T_VOID = 0;
@@ -5288,12 +5374,13 @@
             floatJoy: typeof obj.floatJoy === "boolean" ? obj.floatJoy : false,
             largeTouch: typeof obj.largeTouch === "boolean" ? obj.largeTouch : false,
             touchLayout: sanitizeTouchLayout(obj.touchLayout),
+            leaderboard: Array.isArray(obj.leaderboard) ? obj.leaderboard.slice(0, 15) : [],
             qualityMode: ["ultra", "auto", "smooth"].includes(obj.qualityMode) ? obj.qualityMode : "ultra",
             lang: obj.lang === "en" ? "en" : "zh"
           };
         }
       } catch (e) {}
-      return { bestFloor: 1, bestEndlessFloor: 0, bossKills: 0, bestKills: 0, selectedClass: "sonic", selectedDifficulty: "normal", emberShards: 0, talents: {}, achievements: [], discoveredSynergies: [], autoAim: null, floatJoy: false, largeTouch: false, touchLayout: { ...DEFAULT_TOUCH_LAYOUT }, qualityMode: "ultra", lang: "zh" };
+      return { bestFloor: 1, bestEndlessFloor: 0, bossKills: 0, bestKills: 0, selectedClass: "sonic", selectedDifficulty: "normal", emberShards: 0, talents: {}, achievements: [], discoveredSynergies: [], autoAim: null, floatJoy: false, largeTouch: false, touchLayout: { ...DEFAULT_TOUCH_LAYOUT }, leaderboard: [], qualityMode: "ultra", lang: "zh" };
     }
 
     function saveRecords(rec) {
@@ -5464,9 +5551,45 @@
           torchRadius: 7.0, potions: 2, atkCdMax: 0.42, slashRange: 42,
           dashCdMax: 1.40
         }
+      },
+      necromancer: {
+        id: "necromancer",
+        name: "死灵召唤师",
+        role: "冥界唤灵 · 镰法收割",
+        color: "#a855f7",
+        accent: "#6ee7b7",
+        btnBg: "radial-gradient(circle at 35% 28%, #a855f7 0%, #6b21a8 65%, #2e1065 100%)",
+        weaponName: "幽冥骨镰",
+        spritePrefix: "hero_necromancer",
+        portraitKey: "portrait_necromancer",
+        profLabel: "镰刀法器长柄124% · 纯重武82%",
+        desc: "【亡魂军团】击杀每2怪、放Q或极限闪避召唤追踪冥灵自爆！镰法长柄124%/战技+20%，纯重武82%。",
+        stats: {
+          hp: 98, atk: 13, armor: 1, speed: 168, critChance: 0.16,
+          torchRadius: 6.8, potions: 2, atkCdMax: 0.40, slashRange: 52,
+          dashCdMax: 1.38
+        }
+      },
+      alchemist: {
+        id: "alchemist",
+        name: "元素炼金师",
+        role: "瓶装催化剂 · 团队辅助",
+        color: "#10b981",
+        accent: "#fde047",
+        btnBg: "radial-gradient(circle at 35% 28%, #34d399 0%, #059669 65%, #064e3b 100%)",
+        weaponName: "翡翠炼金弩",
+        spritePrefix: "hero_alchemist",
+        portraitKey: "portrait_alchemist",
+        profLabel: "轻弩双刃法杖122% · 初始3药水",
+        desc: "【元素催化】每第3击轮换引爆烈焰/寒霜/链电！喝药震伤敌人并治疗附近队友+15%HP！初始3瓶药水。",
+        stats: {
+          hp: 106, atk: 13, armor: 2, speed: 172, critChance: 0.18,
+          torchRadius: 6.5, potions: 3, atkCdMax: 0.36, slashRange: 46,
+          dashCdMax: 1.32
+        }
       }
     };
-    const HERO_CLASS_ORDER = ["sapphire", "sonic", "knight", "ranger", "mage"];
+    const HERO_CLASS_ORDER = ["sapphire", "sonic", "knight", "ranger", "mage", "necromancer", "alchemist"];
 
     // 职业对不同武器类别的数值差异计算（苍蓝星使用怪猎武器大幅加成、非怪猎武器数值砍半；其余职业各有专精与短板）
     function getClassWeaponProficiency(classId, archId) {
@@ -5519,6 +5642,26 @@
           return { dmgMult: 0.80, spdMult: 0.92, critBonus: 0, qMult: 0.84, costMult: 1.15, tag: "不擅80%", color: "#ff758f" };
         }
         return { dmgMult: 0.96, spdMult: 1.00, critBonus: 0, qMult: 0.96, costMult: 1.00, tag: "常规96%", color: "#cbd5e1" };
+      }
+
+      if (classId === "necromancer") {
+        if (["scythe", "staff", "glaive", "longsword", "switchaxe"].includes(id)) {
+          return { dmgMult: 1.24, spdMult: 1.08, critBonus: 0.06, qMult: 1.20, costMult: 0.88, tag: "💀亡灵+24%", color: "#a855f7" };
+        }
+        if (["hammer", "hbg", "lance", "gunlance"].includes(id)) {
+          return { dmgMult: 0.82, spdMult: 0.92, critBonus: 0, qMult: 0.85, costMult: 1.12, tag: "沉重82%", color: "#ff758f" };
+        }
+        return { dmgMult: 0.96, spdMult: 1.00, critBonus: 0, qMult: 0.96, costMult: 1.00, tag: "常规96%", color: "#cbd5e1" };
+      }
+
+      if (classId === "alchemist") {
+        if (["crossbow", "lbg", "dualblades", "staff", "bow", "megaphone"].includes(id)) {
+          return { dmgMult: 1.22, spdMult: 1.10, critBonus: 0.06, qMult: 1.15, costMult: 0.88, tag: "⚗️炼金+22%", color: "#34d399" };
+        }
+        if (["hammer", "greatsword", "lance", "gunlance"].includes(id)) {
+          return { dmgMult: 0.84, spdMult: 0.92, critBonus: 0, qMult: 0.86, costMult: 1.12, tag: "不擅84%", color: "#ff758f" };
+        }
+        return { dmgMult: 0.98, spdMult: 1.00, critBonus: 0, qMult: 0.98, costMult: 1.00, tag: "通用98%", color: "#cbd5e1" };
       }
 
       return { dmgMult: 1.00, spdMult: 1.00, critBonus: 0, qMult: 1.00, costMult: 1.00, tag: "100%", color: "#cbd5e1" };
@@ -5718,7 +5861,7 @@
     ];
 
     function createStarterWeapon(classId) {
-      const map = { sapphire: "longsword", sonic: "horn", knight: "greatsword", ranger: "bow", mage: "staff" };
+      const map = { sapphire: "longsword", sonic: "horn", knight: "greatsword", ranger: "bow", mage: "staff", necromancer: "scythe", alchemist: "crossbow" };
       const archId = map[classId] || "longsword";
       const arch = WEAPON_ARCHETYPES[archId];
       return {
@@ -5744,7 +5887,7 @@
     }
 
     function createOffhandStarterWeapon(classId) {
-      const map = { sapphire: "greatsword", sonic: "megaphone", knight: "chargeblade", ranger: "dualblades", mage: "glaive" };
+      const map = { sapphire: "greatsword", sonic: "megaphone", knight: "chargeblade", ranger: "dualblades", mage: "glaive", necromancer: "staff", alchemist: "dualblades" };
       const archId = map[classId] || "greatsword";
       const arch = WEAPON_ARCHETYPES[archId];
       return {
@@ -6381,10 +6524,19 @@
         m: "#3d5a80", g: "#64dfdf"
       };
 
+      // 第四幕（16~20层）：虚空雷霆神殿主题瓦片（紫曜星砖 + 雷纹黑晶壁）
+      const voidFloorPal = { a: "#130b24", b: "#21143d", c: "#2d1b52", d: "#c77dff" };
+      const voidWallPal = {
+        t: "#7b52ab", p: "#4c2c7a", q: "#5e3896",
+        d: "#10081f", b: "#241342", c: "#341c5c",
+        m: "#48267d", g: "#ffd166"
+      };
+
       const biomePalettes = {
         cavern: { floor: floorPal, wall: wallPal },
         lava:   { floor: lavaFloorPal, wall: lavaWallPal },
-        frost:  { floor: frostFloorPal, wall: frostWallPal }
+        frost:  { floor: frostFloorPal, wall: frostWallPal },
+        void:   { floor: voidFloorPal, wall: voidWallPal }
       };
 
       atlas.biomeTileLUT = {};
@@ -6394,7 +6546,7 @@
         sharedStairsLocked[tier] = makePixelCanvas(stairsLockedGrid, stairsPal, 2, tier);
         sharedStairsOpen[tier] = makePixelCanvas(stairsOpenGrid, stairsPal, 2, tier);
       }
-      for (const bKey of ["cavern", "lava", "frost"]) {
+      for (const bKey of ["cavern", "lava", "frost", "void"]) {
         const bp = biomePalettes[bKey];
         const lut = new Array(24).fill(null);
         for (const tier of [1, 2, 3]) {
@@ -6998,6 +7150,144 @@
       atlas.hero_sapphire_l_1 = makePixelCanvas(flipGrid(sapphireR1), sapphirePal, 2);
       atlas.portrait_sapphire = makePixelCanvas(sapphirePortraitGrid, sapphirePal, 2);
 
+      // 职业 6：死灵召唤师 (紫金冥袍 + 荧光魂火面罩 20x19 @2x)
+      const necroPal = {
+        ".": null, o: "#10081c", p: "#6b21a8", P: "#a855f7", c: "#e9d5ff",
+        g: "#6ee7b7", G: "#10b981", k: "#1e1b2e", d: "#3b0764", y: "#fde68a"
+      };
+      const necroR0 = [
+        "........oooo........",
+        "......ooPPPPoo......",
+        ".....oPPccccPPo.....",
+        "....oPppppppppPo....",
+        "....oPpkkkkkkpPo....",
+        "....oPpkdkkdkpPo....",
+        "....oPpkgyygkpPo....",
+        "....oPpkkkkkkpPo....",
+        "....oPppppppppPo....",
+        "...ooPPggggggPPoo...",
+        "..oPppdppppppdppPo..",
+        "..oPpo.opPpppo.oPo..",
+        "...oo..oPgyygPo.oo..",
+        ".......oPppppPo.....",
+        ".......oPddddPo.....",
+        ".......oddddddo.....",
+        ".......oPo..oPo.....",
+        ".......ogo..ogo.....",
+        ".......ooo..ooo....."
+      ];
+      const necroR1 = [
+        ".......oooo.........",
+        ".....ooPPPPoo.......",
+        "....oPPccccPPo......",
+        "....oPppppppppPo....",
+        "....oPpkkkkkkpPo....",
+        "....oPpkdkkdkpPo....",
+        "....oPpkgyygkpPo....",
+        "....oPpkkkkkkpPo....",
+        "....oPppppppppPo....",
+        "..oooPPggggggPPo....",
+        ".oPpppdppppppdppPo..",
+        "..oPo..opPpppo.oo...",
+        ".......oPgyygPo.....",
+        ".......oPppppPo.....",
+        ".......oPddddPo.....",
+        ".......oddddddo.....",
+        "......oPo....oPo....",
+        "......ogo....ogo....",
+        "......ooo....ooo...."
+      ];
+      const necroPortraitGrid = [
+        "......oooo......",
+        "....ooPPPPoo....",
+        "...oPPccccPPo...",
+        "..oPppppppppPo..",
+        "..oPpkkkkkkpPo..",
+        "..oPpkdkkdkpPo..",
+        "..oPpkgyygkpPo..",
+        "..oPpkkkkkkpPo..",
+        "..oPppppppppPo..",
+        ".ooPPggggggPPoo.",
+        "oPppdppppppdppPo",
+        ".oo.oPgyygPo.oo.",
+        "....oPppppPo....",
+        "....oPddddPo....",
+        "....oooooooo...."
+      ];
+      atlas.hero_necromancer_r_0 = makePixelCanvas(necroR0, necroPal, 2);
+      atlas.hero_necromancer_r_1 = makePixelCanvas(necroR1, necroPal, 2);
+      atlas.hero_necromancer_l_0 = makePixelCanvas(flipGrid(necroR0), necroPal, 2);
+      atlas.hero_necromancer_l_1 = makePixelCanvas(flipGrid(necroR1), necroPal, 2);
+      atlas.portrait_necromancer = makePixelCanvas(necroPortraitGrid, necroPal, 2);
+
+      // 职业 7：元素炼金师 (翡翠风衣 + 金黄护目镜 + 元素烧瓶 20x19 @2x)
+      const alchPal = {
+        ".": null, o: "#0b1f1a", g: "#059669", G: "#34d399", c: "#a7f3d0",
+        y: "#fde047", Y: "#ca8a04", b: "#1e3a34", k: "#ffe0c8", d: "#064e3b", r: "#38bdf8"
+      };
+      const alchR0 = [
+        ".......oooooo.......",
+        "......oGGGGGGoo.....",
+        ".....oGccccccGGo....",
+        "....oGyyyyyyyyGGo...",
+        "....oGykdkkdkkGo....",
+        "....oGkkkkkkkkGo....",
+        "....oGbbbbbbbbGo....",
+        "....ooGGGGGGGGoo....",
+        "...oGGyyyyyyyyGGo...",
+        "..oGggrGggggGrygGo..",
+        "..oGgo.oGgyGGo.oGo..",
+        "...oo..oGGGGGo..oo..",
+        ".......oGggggGo.....",
+        ".......obbbbbbo.....",
+        ".......oddddddo.....",
+        ".......oGo..oGo.....",
+        ".......oyo..oyo.....",
+        ".......ooo..ooo....."
+      ];
+      const alchR1 = [
+        "......oooooo........",
+        ".....oGGGGGGoo......",
+        "....oGccccccGGo.....",
+        "....oGyyyyyyyyGGo...",
+        "....oGykdkkdkkGo....",
+        "....oGkkkkkkkkGo....",
+        "....oGbbbbbbbbGo....",
+        "....ooGGGGGGGGoo....",
+        "..ooGGyyyyyyyyGGo...",
+        ".oGGggrGggggGryGo...",
+        "..oGo..oGgyGGo.oo...",
+        ".......oGGGGGo......",
+        ".......oGggggGo.....",
+        ".......obbbbbbo.....",
+        ".......oddddddo.....",
+        "......oGo....oGo....",
+        "......oyo....oyo....",
+        "......ooo....ooo...."
+      ];
+      const alchPortraitGrid = [
+        ".....oooooo.....",
+        "....oGGGGGGoo...",
+        "...oGccccccGGo..",
+        "..oGyyyyyyyyGGo.",
+        "..oGykdkkdkkGo..",
+        "..oGkkkkkkkkGo..",
+        "..oGbbbbbbbbGo..",
+        "..ooGGGGGGGGoo..",
+        ".oGGyyyyyyyyGGo.",
+        "oGggrGggggGrygGo",
+        ".oo.oGgyGGo..oo.",
+        "....oGGGGGo.....",
+        "....oGggggGo....",
+        "....obbbbbbo....",
+        "....oooooooo...."
+      ];
+      atlas.hero_alchemist_r_0 = makePixelCanvas(alchR0, alchPal, 2);
+      atlas.hero_alchemist_r_1 = makePixelCanvas(alchR1, alchPal, 2);
+      atlas.hero_alchemist_l_0 = makePixelCanvas(flipGrid(alchR0), alchPal, 2);
+      atlas.hero_alchemist_l_1 = makePixelCanvas(flipGrid(alchR1), alchPal, 2);
+      atlas.portrait_alchemist = makePixelCanvas(alchPortraitGrid, alchPal, 2);
+
       // 非怪猎异界武器 4：冥渊死神镰 (18x12 @2x)
       const scytheGrid = [
         "..........oooooo..",
@@ -7570,6 +7860,62 @@
       ];
       atlas.enemy_boss_sovereign_0 = makePixelCanvas(sov0, sovPal, 2);
       atlas.enemy_boss_sovereign_1 = makePixelCanvas(sov1, sovPal, 2);
+
+      // 首领 4（第20层终极首领）：虚空雷霆主宰 · 艾瑟里昂（雷角虚空王冠 + 紫金核心 28x24 @2x）
+      const voidBossPal = {
+        ".": null, o: "#0c0618", p: "#6b21a8", P: "#a855f7", c: "#e9d5ff",
+        y: "#ffd166", Y: "#fff3b0", b: "#38bdf8", d: "#1c0e36"
+      };
+      const voidBoss0 = [
+        "......ooo..........ooo......",
+        ".....oYYYo........oYYYo.....",
+        "....oYPPPYo..oo..oYPPPYo....",
+        ".....oPPPPPoPPPPoPPPPPo.....",
+        "......oPPcccccccccccPPo.....",
+        ".....oPPdddddddddddddPPo....",
+        "..oooPPddYYddddddYYdddPPooo.",
+        ".oYYPPdddYYddddddYYddddPPYYo",
+        "oYPPPddddddddbbddddddddPPPYo",
+        ".ooPPPPPppppppppppppPPPPPoo.",
+        "..oPPppyyYYYYYYYYYYyyppPPo..",
+        "...oPppyyYbbccccbbYyyppPo...",
+        "...oPppyyYbcYYYYcbYyyppPo...",
+        "....oPpyyYbbccccbbYyyPPo....",
+        "....oPPpyyYYYYYYYYyyPPPo....",
+        ".....oPPppppppppppppPPo.....",
+        "....oPPpo.oPPccPPo.oPPPo....",
+        "....oooo..oPPccPPo..oooo....",
+        "..........oPPooPPo..........",
+        ".........oYYo..oYYo.........",
+        ".........oPPo..oPPo.........",
+        ".........oooo..oooo........."
+      ];
+      const voidBoss1 = [
+        ".....ooo............ooo.....",
+        "....oYYYo..........oYYYo....",
+        "....oYPPPYo..oo..oYPPPYo....",
+        ".....oPPPPPoPPPPoPPPPPo.....",
+        "......oPPcccccccccccPPo.....",
+        ".....oPPdddddddddddddPPo....",
+        ".ooooPPddYYddddddYYdddPPoooo",
+        "oYYYPPdddYYddddddYYddddPPYYo",
+        ".oPPPddddddddbbddddddddPPPo.",
+        "..oPPPPPppppppppppppPPPPPoo.",
+        "..oPPppyyYYYYYYYYYYyyppPPo..",
+        "...oPppyyYbbccccbbYyyppPo...",
+        "...oPppyyYbcYYYYcbYyyppPo...",
+        "....oPpyyYbbccccbbYyyPPo....",
+        "....oPPpyyYYYYYYYYyyPPPo....",
+        ".....oPPppppppppppppPPo.....",
+        "...oPPppo.oPPccPPo.oPPPpo...",
+        "....oooo..oPPccPPo..oooo....",
+        ".........oPPo..oPPo.........",
+        ".........oYYo..oYYo.........",
+        ".........oPPo..oPPo.........",
+        ".........oooo..oooo........."
+      ];
+      atlas.enemy_boss_voidlord_0 = makePixelCanvas(voidBoss0, voidBossPal, 2);
+      atlas.enemy_boss_voidlord_1 = makePixelCanvas(voidBoss1, voidBossPal, 2);
       atlas.enemy_boss_0 = atlas.enemy_boss_wolf_0;
       atlas.enemy_boss_1 = atlas.enemy_boss_wolf_1;
       // 宝箱（关闭 / 开启）
@@ -8147,6 +8493,41 @@
       ];
       atlas.enemy_goblin_0 = makePixelCanvas(gob0, gobPal, 2);
       atlas.enemy_goblin_1 = makePixelCanvas(gob1, gobPal, 2);
+
+      // 第四幕虚空雷霆神殿专属：虚空雷灵 (voidwraith, 16x16 @2x)
+      const vwPal = {
+        ".": null, o: "#0d061a", p: "#6d28d9", P: "#c084fc", y: "#fde047", d: "#1f0e3d"
+      };
+      const vw0 = [
+        ".....oooooo.....",
+        "...ooPPPPPPoo...",
+        "..oPPppppppPPo..",
+        ".oPppdddddddppPo",
+        ".oPpdYYdddYYdpPo",
+        ".oPpdddddddddpPo",
+        ".oPpppYYYYYpppPo",
+        "..oPPppppppppPPo",
+        "..oPppPooPppPo..",
+        "...ooPo..oPoo...",
+        "....oPo..oPo....",
+        "....ooo..ooo...."
+      ];
+      const vw1 = [
+        "....oooooooo....",
+        "...oPPPPPPPPo...",
+        "..oPppppppppPo..",
+        ".oPppdddddddppPo",
+        ".oPpdYYdddYYdpPo",
+        ".oPpdddddddddpPo",
+        ".oPpppYYYYYpppPo",
+        "..oPPppppppppPPo",
+        "...oPppPooPppPo.",
+        "...ooPo...oPoo..",
+        ".....oo...oo....",
+        "................"
+      ];
+      atlas.enemy_voidwraith_0 = makePixelCanvas(vw0, vwPal, 2);
+      atlas.enemy_voidwraith_1 = makePixelCanvas(vw1, vwPal, 2);
 
       // 地牢铁匠铺锻造炉 + 铁砧 (20x20 @2x)
       const forgePal = {
@@ -8740,13 +9121,15 @@
     const BOSS_CONFIGS = {
       1: { type: "wolf",      title: "狂蚀巨狼 · 厄瑞玻斯", arenaName: "狂蚀巨狼巢穴", hp: 1180, speed: 122, dmg: 24 },
       2: { type: "lich",      title: "枯骨蚀王 · 玛尔科斯", arenaName: "枯骨蚀王熔殿", hp: 2550, speed: 106, dmg: 33 },
-      3: { type: "sovereign", title: "白冠统领 · 塞拉菲姆", arenaName: "白冠终焉圣殿", hp: 4600, speed: 118, dmg: 42 }
+      3: { type: "sovereign", title: "白冠统领 · 塞拉菲姆", arenaName: "白冠终焉圣殿", hp: 4600, speed: 118, dmg: 42 },
+      4: { type: "voidlord",  title: "虚空雷霆主宰 · 艾瑟里昂", arenaName: "虚空雷霆神殿", hp: 6800, speed: 126, dmg: 50 }
     };
 
-    const FLOOR_NAMES_15 = [
+    const FLOOR_NAMES_20 = [
       "潮湿石窟", "苔藓矿道", "荧光深穴", "狼嚎裂谷", "狂蚀巨狼巢穴",
       "焦灼炭坑", "熔铁锻炉", "硫磺地脉", "灰烬王庭", "枯骨蚀王熔殿",
-      "寒霜回廊", "冰封圣咏堂", "极光星渊", "永冬王座前厅", "白冠终焉圣殿"
+      "寒霜回廊", "冰封圣咏堂", "极光星渊", "永冬王座前厅", "白冠终焉圣殿",
+      "裂隙回廊", "雷霆祭廊", "星穹断桥", "虚空雷池", "虚空雷霆神殿"
     ];
 
     function createEnemy(kind, x, y, floorNum, elite = false, diffId = "normal") {
@@ -8775,11 +9158,14 @@
       } else if (kind === "frostknight") {
         hp = Math.floor(64 * scale); speed = Math.floor(84 * spdScale); dmg = Math.floor(13 * dmgScale); r = 14; name = "寒霜圣卫";
         baseArmor = 2;
+      } else if (kind === "voidwraith") {
+        hp = Math.floor(58 * scale); speed = Math.floor(96 * spdScale); dmg = Math.floor(15 * dmgScale); r = 13; name = "虚空雷灵";
+        baseArmor = 1;
       } else if (kind === "goblin") {
         hp = Math.floor(46 * scale); speed = Math.floor(136 * spdScale); dmg = 0; r = 11; name = "盗宝余烬鼠";
       } else {
         const loopCycle = Math.floor((floorNum - 1) / MAX_FLOORS);
-        const modBossTier = (((Math.floor(floorNum / BOSS_INTERVAL) - 1) % 3) + 3) % 3 + 1;
+        const modBossTier = (((Math.floor(floorNum / BOSS_INTERVAL) - 1) % 4) + 4) % 4 + 1;
         const cfg = BOSS_CONFIGS[modBossTier] || BOSS_CONFIGS[1];
         const endlessHpMult = 1 + loopCycle * 1.55 + loopCycle * loopCycle * 0.45;
         const endlessDmgMult = 1 + loopCycle * 0.45;
@@ -8889,9 +9275,9 @@
         return true;
       };
 
-      // 每 5 层：三大生态专属首领殿堂（无尽深渊 16 层+ 无限循环升阶）
+      // 每 5 层：四大生态专属首领殿堂（无尽深渊 21 层+ 无限循环升阶）
       if (isBossFloor(floorNum)) {
-        const bossTier = (((Math.floor(floorNum / BOSS_INTERVAL) - 1) % 3) + 3) % 3 + 1;
+        const bossTier = (((Math.floor(floorNum / BOSS_INTERVAL) - 1) % 4) + 4) % 4 + 1;
         const cfg = BOSS_CONFIGS[bossTier] || BOSS_CONFIGS[1];
         const startRoom = { x: 4, y: 16, w: 9, h: 10, cx: 8, cy: 21 };
         const bossRoom = { x: 19, y: 8, w: 30, h: 26, cx: 34, cy: 21 };
@@ -8949,7 +9335,8 @@
         const guardPoolByBiome = {
           cavern: ["mushroom", "bat"],
           lava:   ["bomber", "mage"],
-          frost:  ["frostknight", "mage"]
+          frost:  ["frostknight", "mage"],
+          void:   ["voidwraith", "mage"]
         };
         const gPool = guardPoolByBiome[biome] || ["skeleton", "bat"];
         for (let g = 0; g < guardCount; g++) {
@@ -9260,7 +9647,8 @@
       const enemyPoolByBiome = {
         cavern: floorNum === 1 ? ["slime", "skeleton", "mushroom"] : ["slime", "skeleton", "bat", "mushroom"],
         lava:   ["skeleton", "bat", "mage", "bomber", "bomber"],
-        frost:  ["mage", "skeleton", "bat", "frostknight", "frostknight"]
+        frost:  ["mage", "skeleton", "bat", "frostknight", "frostknight"],
+        void:   ["voidwraith", "voidwraith", "mage", "skeleton", "frostknight"]
       };
       const enemyPool = enemyPoolByBiome[biome] || ["slime", "skeleton", "bat", "mage"];
 
@@ -9307,7 +9695,9 @@
           const tx = randInt(r.x + 1, r.x + r.w - 2);
           const ty = randInt(r.y + 1, r.y + r.h - 2);
           if (!isTileClearForProp(tx, ty)) continue;
-          const pKind = Math.random() < 0.55 ? "barrel" : "crystal";
+          const pKind = biome === "void"
+            ? (Math.random() < 0.72 ? "crystal" : "barrel")
+            : (Math.random() < 0.55 ? "barrel" : "crystal");
           if (addPropTile(tx, ty, pKind)) tPlaced++;
         }
         const corners = [
@@ -9326,7 +9716,7 @@
 
       const modIdx = (floorNum - 1) % MAX_FLOORS;
       const loopNum = Math.floor((floorNum - 1) / MAX_FLOORS) + 1;
-      const baseFloorName = FLOOR_NAMES_15[modIdx] || `深渊秘境`;
+      const baseFloorName = FLOOR_NAMES_20[modIdx] || `深渊秘境`;
       const floorName = loopNum > 1 ? `深渊${loopNum}·${baseFloorName}` : baseFloorName;
       return {
         biome,
@@ -9790,6 +10180,7 @@
           lastP1QTime: -99,
           lastP2QTime: -99,
           dualQCd: 0,
+          ultCharge: 0,
           inspectData: null,
           lanIp: "",
           lanPort: "8765",
@@ -9934,6 +10325,7 @@
           btnUpgradeReroll: document.getElementById("btnUpgradeReroll"),
           btnUpgradeSynergy: document.getElementById("btnUpgradeSynergy"),
           btnBuildSynergy: document.getElementById("btnBuildSynergy"),
+          btnSendGold: document.getElementById("btnSendGold"),
           btnDropOffhand: document.getElementById("btnDropOffhand"),
 
           stairsModal: document.getElementById("stairsModal"),
@@ -10024,6 +10416,7 @@
           recEmberShards: document.getElementById("recEmberShards"),
           btnOpenTalentsTitle: document.getElementById("btnOpenTalentsTitle"),
           btnOpenAchTitle: document.getElementById("btnOpenAchTitle"),
+          btnOpenLeaderboardTitle: document.getElementById("btnOpenLeaderboardTitle"),
           btnOpenCoopTitle: document.getElementById("btnOpenCoopTitle"),
           btnStartGame: document.getElementById("btnStartGame"),
 
@@ -10118,12 +10511,18 @@
           btnPingShop: document.getElementById("btnPingShop"),
           btnPingLoot: document.getElementById("btnPingLoot"),
           btnCoopStartRun: document.getElementById("btnCoopStartRun"),
+          coopUltWrap: document.getElementById("coopUltWrap"),
+          btnCoopUlt: document.getElementById("btnCoopUlt"),
           coopRoomInput: document.getElementById("coopRoomInput"),
           btnCoopJoinRoom: document.getElementById("btnCoopJoinRoom"),
           coopOpenRoomsList: document.getElementById("coopOpenRoomsList"),
           btnCoopRefresh: document.getElementById("btnCoopRefresh"),
           btnCoopDisconnect: document.getElementById("btnCoopDisconnect"),
-          btnCloseCoop: document.getElementById("btnCloseCoop")
+          btnCloseCoop: document.getElementById("btnCloseCoop"),
+          leaderboardModal: document.getElementById("leaderboardModal"),
+          lbList: document.getElementById("lbList"),
+          btnRefreshLeaderboard: document.getElementById("btnRefreshLeaderboard"),
+          btnCloseLeaderboard: document.getElementById("btnCloseLeaderboard")
         };
       }
 
@@ -10649,6 +11048,7 @@
             else if (this.mode === "altar") this.closeAltarModal();
             else if (this.mode === "forge") this.closeForgeModal();
             else if (this.mode === "ach") this.closeAchModal();
+            else if (this.mode === "leaderboard") this.closeLeaderboardModal();
             else if (this.mode === "poster") this.closePosterModal();
             else if (this.mode === "talent") this.closeTalentModal();
             else if (this.mode === "controls") this.closeControlsModal(false);
@@ -10753,6 +11153,8 @@
             this.tryInteract();
           } else if (code === "KeyG") {
             this.trySalvageNearbyWeapon();
+          } else if (code === "KeyU") {
+            this.tryCoopUltimate();
           } else if (code === "Tab" || code === "KeyX") {
             this.switchWeapon();
           } else if (code === "Digit1" || code === "Numpad1") {
@@ -11342,8 +11744,33 @@
             }
           });
         }
+        if (this.dom.btnSendGold) {
+          this.dom.btnSendGold.addEventListener("click", () => this.sendGoldToMate(30));
+        }
         if (this.dom.btnDropOffhand) {
           this.dom.btnDropOffhand.addEventListener("click", () => this.dropOffhandWeapon());
+        }
+        if (this.dom.btnCoopUlt) {
+          this.dom.btnCoopUlt.addEventListener("click", e => {
+            e.stopPropagation();
+            this.sound.unlock();
+            this.tryCoopUltimate();
+          });
+        }
+        if (this.dom.btnOpenLeaderboardTitle) {
+          this.dom.btnOpenLeaderboardTitle.addEventListener("click", () => {
+            this.sound.unlock();
+            this.openLeaderboardModal("title");
+          });
+        }
+        if (this.dom.btnRefreshLeaderboard) {
+          this.dom.btnRefreshLeaderboard.addEventListener("click", () => {
+            this.sound.play("ui");
+            this._renderLeaderboardModal(true);
+          });
+        }
+        if (this.dom.btnCloseLeaderboard) {
+          this.dom.btnCloseLeaderboard.addEventListener("click", () => this.closeLeaderboardModal());
         }
         const pingBind = [
           [this.dom.btnPingHere, "here"],
@@ -11620,8 +12047,10 @@
             this.coop.role = "solo";
             this.coop.roomCode = "";
             this.coop.token = "";
+            this.coop.ultCharge = 0;
             this.coopPeer = null;
             this._hudCache.coopMateSig = null;
+            this._syncCoopUltUI();
             if (wasRole === "host") {
               if (this.player && this.player.downed) {
                 this.player.downed = false;
@@ -12087,6 +12516,15 @@
               this.finishRun(!!msg.victory);
             }
             break;
+          case "coop_ult_req":
+            if (this.coop.role === "host") this.tryCoopUltimate(true);
+            break;
+          case "coop_send_gold":
+            if (this.coop.role === "host") this._coopHostHandleSendGold(msg.amount || 30);
+            break;
+          case "coop_unlock_ach":
+            if (msg.id) this.unlockAchievement(msg.id);
+            break;
         }
       }
 
@@ -12100,9 +12538,11 @@
         this.coop.peerRerollsLeft = 2 + (this.records.talents?.reroll || 0);
         this.coop.peerDisconnected = false;
         this.coop.dualQCd = 0;
+        this.coop.ultCharge = 0;
         this.coop.lastP1QTime = -99;
         this.coop.lastP2QTime = -99;
         this.coop.eventQueue = [];
+        this._syncCoopUltUI();
         this.coopPeer = new Player(0, 0, this.coop.peerClass || "knight", {});
         this.coopPeer.downed = false;
         this.coopPeer.reviveProg = 0;
@@ -12156,13 +12596,218 @@
         this._dropWeaponOnGround(offW, p.x + (p.facingRight ? 20 : -20), p.y + 8);
         this.sound.play("pickup");
         this._addFloatText(p.x, p.y - 26, `📤 丢出副手：${offW.name}`, "#ffe66d", 12);
+        this.unlockAchievement("coop_gold_share");
         if (this.coop && this.coop.role === "host" && p === this.coopPeer) {
+          this._coopSend({ type: "coop_unlock_ach", id: "coop_gold_share" });
           this._coopSendNotice(`📤 已丢出副手：${offW.name}`, "#ffe66d");
         } else {
           this._resCacheKey = null;
           this._renderWeaponBar();
           if (this.mode === "build") this.openBuildModal(false);
           this._refreshHud();
+        }
+      }
+
+      _addCoopUltCharge(amt) {
+        if (!this.coop || this.coop.role !== "host" || !this.coop.peerConnected || this.mode !== "playing") return;
+        const prev = this.coop.ultCharge || 0;
+        const next = Math.min(100, prev + amt);
+        this.coop.ultCharge = next;
+        if (prev < 100 && next >= 100) {
+          this.sound.play("pickup");
+          this._showBanner("⚡ 双星合体奥义已就绪！", "按 [U] 或点击左侧奥义按钮，双人同步倾泻星陨神罚", "#ffd166", 3.0);
+        }
+        this._syncCoopUltUI();
+      }
+
+      _syncCoopUltUI() {
+        const show = !!(this.mode === "playing" && this.coop && this.coop.role !== "solo");
+        if (this.dom.coopUltWrap) {
+          this.dom.coopUltWrap.classList.toggle("visible", show);
+        }
+        if (this.dom.btnCoopUlt) {
+          const pct = Math.min(100, Math.max(0, Math.floor(this.coop ? (this.coop.ultCharge || 0) : 0)));
+          const ready = pct >= 100;
+          this.dom.btnCoopUlt.disabled = !ready;
+          this.dom.btnCoopUlt.classList.toggle("ready", ready);
+          this.dom.btnCoopUlt.textContent = ready ? "⚡ 释放双星奥义！[U]" : `⚡ 双星奥义 ${pct}% [U]`;
+        }
+      }
+
+      tryCoopUltimate(fromPeer = false) {
+        if (!this.coop || this.coop.role === "solo" || this.mode !== "playing" || !this.player) return;
+        if (this.coop.role === "guest") {
+          if ((this.coop.ultCharge || 0) < 100) {
+            this.sound.play("empty");
+            this._showSaveToast("⚡ 双星奥义充能未满 (需 100%)");
+            return;
+          }
+          this._coopSend({ type: "coop_ult_req" });
+          return;
+        }
+        if (!this.coop.peerConnected || !this.coopPeer) return;
+        if (this.player.downed || this.coopPeer.downed) {
+          if (!fromPeer) this._showSaveToast("⚠️ 双人均须存活才可释放双星奥义");
+          return;
+        }
+        if ((this.coop.ultCharge || 0) < 100) {
+          if (!fromPeer) {
+            this.sound.play("empty");
+            this._showSaveToast("⚡ 双星奥义充能未满 (需 100%)");
+          }
+          return;
+        }
+        this._triggerCoopUltimate();
+      }
+
+      _triggerCoopUltimate() {
+        const p1 = this.player;
+        const p2 = this.coopPeer;
+        if (!p1 || !p2) return;
+        this.coop.ultCharge = 0;
+        this._syncCoopUltUI();
+
+        const mx = (p1.x + p2.x) * 0.5;
+        const my = (p1.y + p2.y) * 0.5;
+        for (const hero of [p1, p2]) {
+          hero.invulnT = Math.max(hero.invulnT, 1.4);
+          const healAmt = Math.max(12, Math.round(hero.maxHp * 0.25));
+          hero.heal(healAmt);
+          const w = hero.getActiveWeapon();
+          if (w) w.energy = hero.getWeaponMaxEnergy(w);
+        }
+
+        this.novas.push({ x: mx, y: my, r: 22, maxR: 320, t: 0.65, maxT: 0.65, color: "#ffd166", color2: "#c084fc" });
+        this.novas.push({ x: p1.x, y: p1.y, r: 16, maxR: 200, t: 0.48, maxT: 0.48, color: "#74e4ff", color2: "#ffffff" });
+        this.novas.push({ x: p2.x, y: p2.y, r: 16, maxR: 200, t: 0.48, maxT: 0.48, color: "#80ed99", color2: "#ffe66d" });
+        this.lightnings.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, t: 0.36, maxT: 0.36, color: "#ffd166" });
+        this.projectiles = this.projectiles.filter(b => b.fromPlayer || Math.hypot(b.x - mx, b.y - my) > 320);
+        this._spawnParticles(mx, my, "#ffd166", 34, 210);
+        this._triggerShake(8.0, 0.34);
+        this.sound.play("nova");
+        this._addFloatText(mx, my - 30, "⚡ 双星合体奥义 · 星陨余烬！", "#ffd166", 15);
+        this._coopSendNotice("⚡ 双星合体奥义 · 星陨余烬！", "#ffd166");
+
+        const baseDmg = Math.max(48, Math.round((p1.atk + p2.atk) * 2.6 + 48));
+        if (this.floorData && Array.isArray(this.floorData.enemies)) {
+          for (const e of this.floorData.enemies) {
+            if (e.hp <= 0) continue;
+            const d = Math.hypot(e.x - mx, e.y - my);
+            if (d <= 540) {
+              e.burnT = Math.max(e.burnT || 0, 3.0);
+              e.freezeT = Math.max(e.freezeT || 0, 2.0);
+              if (e.kind === "boss" && e.poise > 0) this._applyBossPoiseDamage(e, 28);
+              this._damageEnemy(e, baseDmg, Math.atan2(e.y - my, e.x - mx), 240, false, { isSkill: true, bonusCrit: 0.35, ignoreArmor: true });
+              this.lightnings.push({ x1: mx, y1: my, x2: e.x, y2: e.y, t: 0.24, maxT: 0.24, color: "#c084fc" });
+            }
+          }
+        }
+        this.unlockAchievement("coop_dual_ult");
+        this._coopSend({ type: "coop_unlock_ach", id: "coop_dual_ult" });
+        this._refreshHud();
+      }
+
+      sendGoldToMate(amount = 30) {
+        if (!this.coop || this.coop.role === "solo" || !this.player) return;
+        if (this.coop.role === "guest") {
+          if (this.player.gold < 10) {
+            this.sound.play("empty");
+            this._showSaveToast("💰 金币不足 10 枚，无法转赠");
+            return;
+          }
+          this._coopSend({ type: "coop_send_gold", amount: Math.min(amount, this.player.gold) });
+          this.closeBuildModal();
+          this._showSaveToast("💰 已向房主发送转赠金币请求");
+          return;
+        }
+        if (!this.coop.peerConnected || !this.coopPeer) return;
+        const gift = Math.min(Math.max(10, Math.round(amount)), this.player.gold);
+        if (this.player.gold < 10 || gift <= 0) {
+          this.sound.play("empty");
+          this._showSaveToast("💰 金币不足 10 枚，无法转赠");
+          return;
+        }
+        this.player.gold -= gift;
+        this.coopPeer.gold += gift;
+        this.sound.play("coin");
+        this._addFloatText(this.player.x, this.player.y - 24, `💰 转赠 -${gift}`, "#ffd166", 12);
+        this._addFloatText(this.coopPeer.x, this.coopPeer.y - 24, `💰 收到队友 +${gift}`, "#80ed99", 12);
+        this.unlockAchievement("coop_gold_share");
+        this._coopSend({ type: "coop_unlock_ach", id: "coop_gold_share" });
+        this._coopSendNotice(`💰 P1 向你转赠了 ${gift} 枚金币`, "#ffd166");
+        this._refreshHud();
+        if (this.mode === "build") this.openBuildModal(false);
+      }
+
+      _coopHostHandleSendGold(amount = 30) {
+        if (!this.coop || this.coop.role !== "host" || !this.coop.peerConnected || !this.coopPeer || !this.player) return;
+        const gift = Math.min(Math.max(10, Math.round(amount)), this.coopPeer.gold);
+        if (this.coopPeer.gold < 10 || gift <= 0) {
+          this._coopSendNotice("💰 金币不足 10 枚，转赠失败", "#ff758f");
+          return;
+        }
+        this.coopPeer.gold -= gift;
+        this.player.gold += gift;
+        this.sound.play("coin");
+        this._addFloatText(this.coopPeer.x, this.coopPeer.y - 24, `💰 转赠 -${gift}`, "#ffd166", 12);
+        this._addFloatText(this.player.x, this.player.y - 24, `💰 收到队友 +${gift}`, "#80ed99", 12);
+        this.unlockAchievement("coop_gold_share");
+        this._coopSend({ type: "coop_unlock_ach", id: "coop_gold_share" });
+        this._coopSendNotice(`💰 已向 P1 转赠 ${gift} 枚金币`, "#80ed99");
+        this._refreshHud();
+      }
+
+      openLeaderboardModal(retMode = "title") {
+        this.lbReturnMode = retMode || this.mode || "title";
+        this._closeAllModals(false);
+        this.mode = "leaderboard";
+        if (this.dom.leaderboardModal) this.dom.leaderboardModal.classList.add("open");
+        this._renderLeaderboardModal(true);
+      }
+
+      _renderLeaderboardModal(fetchRemote = true) {
+        const listEl = this.dom.lbList;
+        if (!listEl) return;
+        const drawRows = (entries, srcLabel) => {
+          const esc = s => String(s || "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]));
+          if (!entries || entries.length === 0) {
+            listEl.innerHTML = `<div style="padding:18px; text-align:center; color:#9e93ba; font-size:12.5px;">暂无战绩记录（${srcLabel}）· 完成一局地牢探险后将自动上榜！</div>`;
+            return;
+          }
+          listEl.innerHTML = entries.slice(0, 15).map((r, idx) => {
+            const medal = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : `#${idx + 1}`));
+            const status = r.victory ? `<span style="color:#ffd166;font-weight:900;">👑通关</span>` : `<span style="color:#93e4ff;">F${r.floorNum || 1}</span>`;
+            const modeTag = r.coop ? `<span style="color:#38bdf8;">🌐双人</span>` : `<span style="color:#b5aacd;">单人</span>`;
+            return `<div class="lb-row">
+              <span><b style="color:#ffd166;">${medal}</b> ${status} · <b>${esc(r.className || r.classId)}</b> <small style="color:#a99ec2;">[${esc(r.diffLabel || "标准")}]</small></span>
+              <span style="font-size:11px; color:#d6cee8;">${modeTag} · 💀${r.kills || 0} · 💥${Number(r.damage || 0).toLocaleString()} · <small style="color:#8f84aa;">${esc(r.date || "")}</small></span>
+            </div>`;
+          }).join("");
+        };
+
+        const localEntries = Array.isArray(this.records.leaderboard) ? this.records.leaderboard : [];
+        drawRows(localEntries, "本地存档");
+
+        if (fetchRemote && location.protocol !== "file:") {
+          fetch("/api/leaderboard")
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+              if (data && data.ok && Array.isArray(data.entries) && data.entries.length > 0 && this.mode === "leaderboard") {
+                drawRows(data.entries, "云端联机榜");
+              }
+            })
+            .catch(() => {});
+        }
+      }
+
+      closeLeaderboardModal() {
+        if (this.dom.leaderboardModal) this.dom.leaderboardModal.classList.remove("open");
+        const ret = this.lbReturnMode || "title";
+        if (ret === "title") {
+          this.mode = "title";
+          this.dom.titleModal.classList.add("open");
+        } else {
+          this.mode = ret;
         }
       }
 
@@ -12714,6 +13359,10 @@
         }
         this.witchTimeT = s.wt || 0;
         this.comboCount = s.cc || 0;
+        if (typeof s.cu === "number") {
+          this.coop.ultCharge = s.cu;
+          this._syncCoopUltUI();
+        }
         if (this.dom.comboBadge) {
           this.dom.comboBadge.classList.toggle("visible", this.comboCount >= 3);
           if (this.comboCount >= 3 && this.dom.comboNum) this.dom.comboNum.textContent = this.comboCount;
@@ -12803,7 +13452,7 @@
         const modalKeys = [
           "upgradeModal", "shopModal", "altarModal", "buildModal", "confirmModal",
           "endModal", "posterModal", "forgeModal", "achModal", "talentModal",
-          "pauseModal", "controlsModal", "synergyModal", "stairsModal", "reviveModal", "coopModal"
+          "pauseModal", "controlsModal", "synergyModal", "stairsModal", "reviveModal", "coopModal", "leaderboardModal"
         ];
         if (includeTitle) modalKeys.unshift("titleModal");
         for (const k of modalKeys) {
@@ -13978,9 +14627,13 @@
         } else if (floorNum === 10) {
           this._showBanner("👑 第 10 层首领 · 枯骨蚀王 玛尔科斯", "击破幽冥幻影分身可反噬真身 · 躲避红圈地脉", "#ff9f1c", 3.4);
         } else if (floorNum === 11) {
-          this._showBanner("❄️ 第三幕 · 白冠凛冬圣殿", "第 11~15 层 · 寒冰地面疾步提速 · 逼近终焉", "#74e4ff", 3.0);
+          this._showBanner("❄️ 第三幕 · 白冠凛冬圣殿", "第 11~15 层 · 寒冰地面疾步提速 · 突破重围", "#74e4ff", 3.0);
         } else if (floorNum === 15) {
-          this._showBanner("👑 终焉首领 · 白冠统领 塞拉菲姆", "终焉审判降临时务必躲入蓝色安全区！", "#38bdf8", 3.8);
+          this._showBanner("👑 第 15 层首领 · 白冠统领 塞拉菲姆", "终焉审判降临时务必躲入蓝色安全区！", "#38bdf8", 3.8);
+        } else if (floorNum === 16) {
+          this._showBanner("🌌 第四幕 · 虚空雷霆神殿", "第 16~20 层 · 虚空雷灵出没 · 晶柱导电高危区", "#c084fc", 3.2);
+        } else if (floorNum === 20) {
+          this._showBanner("⚡ 终极首领 · 虚空雷霆主宰 艾瑟里昂", "躲避紫金雷狱激光与落雷矩阵 · 踏破四幕终局！", "#fde047", 3.8);
         } else if (floorNum > MAX_FLOORS) {
           const loopNum = Math.floor((floorNum - 1) / MAX_FLOORS) + 1;
           const bInfo = BIOME_INFO[getFloorBiome(floorNum)] || BIOME_INFO.cavern;
@@ -13994,14 +14647,14 @@
 
       _initAmbientMotes(biome) {
         this.ambientMotes = [];
-        const count = biome === "frost" ? 38 : (biome === "lava" ? 32 : 24);
+        const count = biome === "frost" ? 38 : (biome === "void" ? 34 : (biome === "lava" ? 32 : 24));
         for (let i = 0; i < count; i++) {
           this.ambientMotes.push({
             x: Math.random() * this.viewW,
             y: Math.random() * this.viewH,
-            size: biome === "frost" ? (1.5 + Math.random() * 2.2) : (1.5 + Math.random() * 2.0),
+            size: (biome === "frost" || biome === "void") ? (1.5 + Math.random() * 2.2) : (1.5 + Math.random() * 2.0),
             vx: biome === "frost" ? (-18 - Math.random() * 20) : ((Math.random() - 0.5) * 14),
-            vy: biome === "lava" ? (-22 - Math.random() * 26) : (biome === "frost" ? (22 + Math.random() * 24) : (-6 + Math.random() * 12)),
+            vy: biome === "lava" ? (-22 - Math.random() * 26) : (biome === "frost" ? (22 + Math.random() * 24) : (biome === "void" ? (-14 + Math.random() * 28) : (-6 + Math.random() * 12))),
             alpha: 0.22 + Math.random() * 0.45,
             phase: Math.random() * Math.PI * 2
           });
@@ -14599,6 +15252,12 @@
         if (this.dom.btnDropOffhand) {
           const canDrop = !inspectMate && this.coop && this.coop.role !== "solo" && target.weapons && target.weapons[0] && target.weapons[1];
           this.dom.btnDropOffhand.style.display = canDrop ? "" : "none";
+        }
+        if (this.dom.btnSendGold) {
+          const canGold = !inspectMate && this.coop && this.coop.role !== "solo" && (target.gold || 0) >= 10;
+          this.dom.btnSendGold.style.display = canGold ? "" : "none";
+          const giftAmt = Math.min(30, target.gold || 0);
+          this.dom.btnSendGold.textContent = `💰 转赠 ${giftAmt} 金给队友`;
         }
         this.dom.buildModal.classList.add("open");
       }
@@ -16391,16 +17050,44 @@
         const earnedShards = Math.round(rawShards * shardMult);
         this.records.emberShards += earnedShards;
 
-        // 更新本地存档纪录
+        // 更新本地存档纪录与排行榜（本地 + 联机服务器）
         if (this.floorNum > this.records.bestFloor) this.records.bestFloor = this.floorNum;
         if (p.kills > this.records.bestKills) this.records.bestKills = p.kills;
+        const lbEntry = {
+          victory: !!victory,
+          floorNum: this.floorNum,
+          classId: p.classId,
+          className: p.classDef.name,
+          diff: dEnd.id,
+          diffLabel: dEnd.short,
+          kills: p.kills || 0,
+          bossKills: p.bossKills || 0,
+          damage: Math.round(this.totalDamage || 0),
+          coop: !!(this.coop && this.coop.role !== "solo"),
+          date: new Date().toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" })
+        };
+        if (!Array.isArray(this.records.leaderboard)) this.records.leaderboard = [];
+        this.records.leaderboard.push(lbEntry);
+        this.records.leaderboard.sort((a, b) =>
+          (Number(!!b.victory) - Number(!!a.victory)) ||
+          (b.floorNum - a.floorNum) ||
+          (b.damage - a.damage)
+        );
+        this.records.leaderboard = this.records.leaderboard.slice(0, 15);
         saveRecords(this.records);
+        if (location.protocol !== "file:") {
+          fetch("/api/leaderboard", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lbEntry)
+          }).catch(() => {});
+        }
 
         if (victory) {
-          this.dom.endTitle.textContent = `👑 15层全破 · ${dEnd.icon}${dEnd.name}通关！`;
+          this.dom.endTitle.textContent = `👑 ${MAX_FLOORS}层全破 · ${dEnd.icon}${dEnd.name}通关！`;
           this.dom.endTitle.style.color = "#ffd166";
           this.dom.endSub.textContent =
-            `【${p.classDef.name} Lv.${p.level} · ${dEnd.name}难度】踏破三幕地牢，斩尽三大首领（含全破奖励 +45 基础灰烬）！`;
+            `【${p.classDef.name} Lv.${p.level} · ${dEnd.name}难度】踏破四幕地牢，斩尽四大首领（含全破奖励 +45 基础灰烬）！`;
         } else {
           this.dom.endTitle.textContent = this.floorNum > MAX_FLOORS ? "♾️ 深渊陨落 · 传奇落幕" : "💀 火把熄灭 · 征途止步";
           this.dom.endTitle.style.color = "#ff5964";
@@ -16443,6 +17130,7 @@
         this.sound.stopBgm();
         if (victory) {
           this.unlockAchievement("clear_15");
+          this.unlockAchievement("void_conqueror");
           this.dom.btnEnterEndless.style.display = "inline-flex";
         } else {
           this.dom.btnEnterEndless.style.display = "none";
@@ -17186,6 +17874,37 @@
             if (healed > 0) this._addFloatText(p.x, p.y - 26, `🎵 回音律动 +${healed}HP`, "#ff79b8", 11);
           }
         }
+        if (p.classId === "alchemist") {
+          p.passiveCounter = ((p.passiveCounter || 0) + 1) % 3;
+          if (p.passiveCounter === 0) {
+            p._alchCycle = ((p._alchCycle || 0) + 1) % 3;
+            const eleIdx = p._alchCycle;
+            const cDmg = Math.max(5, Math.floor(p.atk * 0.72 * softCapMult(p.aaMult)));
+            if (eleIdx === 0) {
+              this.novas.push({ x: p.x, y: p.y, r: 10, maxR: 78, t: 0.22, maxT: 0.22, color: "#ff7b29", color2: "#ffe66d" });
+              this._meleeCircleHit(p.x, p.y, 78, cDmg, 110, { isSkill: true }, o => { o.burnT = Math.max(o.burnT || 0, 2.4); });
+              this._addFloatText(p.x, p.y - 26, "🔥 炼金·灼烧催化!", "#ff9f1c", 11);
+            } else if (eleIdx === 1) {
+              this.novas.push({ x: p.x, y: p.y, r: 10, maxR: 82, t: 0.22, maxT: 0.22, color: "#38bdf8", color2: "#e0f7ff" });
+              this._meleeCircleHit(p.x, p.y, 82, cDmg, 95, { isSkill: true }, o => { o.freezeT = Math.max(o.freezeT || 0, 1.0); });
+              this._addFloatText(p.x, p.y - 26, "❄️ 炼金·寒霜催化!", "#74e4ff", 11);
+            } else {
+              const bx = p.x + Math.cos(ang) * 44, by = p.y + Math.sin(ang) * 44;
+              let nearE = null, nearD2 = 190 * 190;
+              for (const o of this.floorData.enemies) {
+                if (o.hp <= 0) continue;
+                const d2 = (o.x - bx) * (o.x - bx) + (o.y - by) * (o.y - by);
+                if (d2 < nearD2) { nearD2 = d2; nearE = o; }
+              }
+              if (nearE) {
+                this.sound.play("lightning");
+                this.lightnings.push({ x1: p.x, y1: p.y, x2: nearE.x, y2: nearE.y, t: 0.18 });
+                this._damageEnemy(nearE, cDmg, ang, 100, true, { isSkill: true, wepAffixes: ["volt"] });
+                this._addFloatText(p.x, p.y - 26, "⚡ 炼金·雷电催化!", "#fde047", 11);
+              }
+            }
+          }
+        }
         if (p.mysticEchoT > 0) {
           const mDmg = Math.max(3, Math.floor(p.atk * 0.32 * softCapMult(p.qMult)));
           this.projectiles.push({
@@ -17913,6 +18632,7 @@
         p.qCharges--;
         if (p.novaCd <= 0) p.novaCd = p.novaCdMax;
         if (p.classId === "mage") this._fireMageArcaneStars(2);
+        if (p.classId === "necromancer") this._spawnSpiritWisp();
         if (p.flags.has("awaken_mystic_echo")) p.mysticEchoT = 3.2;
 
         const castX = p.x, castY = p.y;
@@ -18831,6 +19551,19 @@
         this.sound.play("pickup");
         this._addFloatText(p.x, p.y - 18, `+${healed} 生命`, "#6ee787");
         this._spawnParticles(p.x, p.y, "#ff5964", 14, 80);
+        if (p.classId === "alchemist") {
+          const alchNovaDmg = Math.max(12, Math.round(p.atk * 1.8));
+          this.novas.push({ x: p.x, y: p.y, r: 12, maxR: 115, t: 0.30, maxT: 0.30, color: "#10b981", color2: "#fde047" });
+          this._spawnParticles(p.x, p.y, "#34d399", 18, 125);
+          this._meleeCircleHit(p.x, p.y, 115, alchNovaDmg, 150, { isSkill: true, ignoreArmor: true });
+          const mate = (this.coop && this.coop.role === "host" && this.coopPeer)
+            ? ((p === this.coopPeer) ? (this._hostPlayer || this.player) : this.coopPeer)
+            : null;
+          if (mate && mate !== p && !mate.downed && Math.hypot(mate.x - p.x, mate.y - p.y) <= 135) {
+            const mh = mate.heal(Math.max(4, Math.round(mate.maxHp * 0.15)));
+            if (mh > 0) this._addFloatText(mate.x, mate.y - 24, `⚗️ 炼金秘雾 +${mh}`, "#34d399", 12);
+          }
+        }
       }
 
       tryDescendStairs() {
@@ -19078,6 +19811,18 @@
           p.speedBoostT = Math.max(p.speedBoostT || 0, 1.5);
           this.novas.push({ x: p.x, y: p.y, r: 12, maxR: 95, t: 0.24, maxT: 0.24, color: "#ff79b8", color2: "#ffe66d" });
           this._addFloatText(p.x, p.y - 46, "🎵 律动消弹! +2HP", "#ff79b8", 12);
+        } else if (p.classId === "necromancer") {
+          this._spawnSpiritWisp();
+          this._spawnSpiritWisp();
+          this._addFloatText(p.x, p.y - 46, "💀 冥灵呼唤 ×2!", "#a855f7", 12);
+        } else if (p.classId === "alchemist") {
+          const alchD = Math.max(8, Math.floor(p.atk * 1.1));
+          this.novas.push({ x: p.x, y: p.y, r: 10, maxR: 100, t: 0.26, maxT: 0.26, color: "#10b981", color2: "#fde047" });
+          this._meleeCircleHit(p.x, p.y, 100, alchD, 140, { isSkill: true, ignoreArmor: true }, o => {
+            o.burnT = Math.max(o.burnT || 0, 2.2);
+            o.freezeT = Math.max(o.freezeT || 0, 0.8);
+          });
+          this._addFloatText(p.x, p.y - 46, "⚗️ 炼金爆瓶!", "#34d399", 12);
         }
       }
 
@@ -19115,7 +19860,8 @@
       _spawnSpiritWisp() {
         const p = this.player;
         if (!p) return;
-        if (this.spiritWisps.length >= 6) this.spiritWisps.shift();
+        const maxW = p.classId === "necromancer" ? 10 : 6;
+        if (this.spiritWisps.length >= maxW) this.spiritWisps.shift();
         this.spiritWisps.push({
           x: p.x + (Math.random() - 0.5) * 18,
           y: p.y - 10 + (Math.random() - 0.5) * 18,
@@ -19362,6 +20108,9 @@
           }
         }
 
+        if (this.coop && this.coop.role === "host" && this.coop.peerConnected && typeof this._addCoopUltCharge === "function") {
+          this._addCoopUltCharge(0.8);
+        }
         if (e.hp <= 0) this._onEnemyKilled(e);
       }
 
@@ -19427,6 +20176,13 @@
         if (p.flags.has("boss_lich_lantern") && !e.isClone) {
           p.lichKillCount = (p.lichKillCount || 0) + 1;
           if (p.lichKillCount % 8 === 0) this._spawnSpiritWisp();
+        }
+        if (p.classId === "necromancer" && !e.isClone) {
+          p.necroKillMod = ((p.necroKillMod || 0) + 1) % 2;
+          if (p.necroKillMod === 0) this._spawnSpiritWisp();
+        }
+        if (this.coop && this.coop.role === "host" && this.coop.peerConnected && typeof this._addCoopUltCharge === "function") {
+          this._addCoopUltCharge(e.kind === "boss" ? 20 : (e.elite ? 10 : 4.5));
         }
         // 金币概率与收益受难度倍率调节（普通魔物标准 45% / 精英 75% / 真身首领保底）
         const dDefKill = this.getDifficultyDef();
@@ -19520,6 +20276,14 @@
           this.records.bossKills++;
           saveRecords(this.records);
           this.unlockAchievement("boss_slayer");
+          if (e.bossType === "sovereign") this.unlockAchievement("clear_15");
+          if (e.bossType === "voidlord") this.unlockAchievement("void_conqueror");
+          if (this.coop && this.coop.role === "host" && this.coop.peerConnected) {
+            this.unlockAchievement("coop_first_clear");
+            this._coopSend({ type: "coop_unlock_ach", id: "coop_first_clear" });
+            if (e.bossType === "sovereign") this._coopSend({ type: "coop_unlock_ach", id: "clear_15" });
+            if (e.bossType === "voidlord") this._coopSend({ type: "coop_unlock_ach", id: "void_conqueror" });
+          }
           if (!this.floorDamaged) this.unlockAchievement("flawless_boss");
           this._syncBgmState();
           this.hitstopT = 0.095;
@@ -20062,6 +20826,7 @@
           if (this._hudCache.pingBarVis !== showPingBar) {
             this._hudCache.pingBarVis = showPingBar;
             this.dom.coopPingBar.classList.toggle("visible", showPingBar);
+            this._syncCoopUltUI();
           }
         }
         if (this.coop && this.coop.ws && this.coop.ws.readyState === 1) {
@@ -20143,9 +20908,12 @@
         }
         if (isBossFloor(this.floorNum) && this.floorData.enemies.some(o => o.kind === "boss" && !o.isClone && o.hp > 0)) {
           for (const h of this._getAllActiveHeroes()) {
-            if (!h.flags.has("boss_lich_lantern")) continue;
+            const hasLantern = h.flags.has("boss_lich_lantern");
+            const isNecro = h.classId === "necromancer";
+            if (!hasLantern && !isNecro) continue;
             h.lichBossTimer = (h.lichBossTimer || 0) + dt;
-            if (h.lichBossTimer >= 10.0) {
+            const reqInterval = isNecro ? 7.5 : 10.0;
+            if (h.lichBossTimer >= reqInterval) {
               h.lichBossTimer = 0;
               this._withPeerTracked(h, () => this._spawnSpiritWisp());
             }
@@ -20871,6 +21639,7 @@
           mr: !!this.mapRevealed,
           wt: Number((this.witchTimeT || 0).toFixed(2)),
           cc: this.comboCount || 0,
+          cu: Math.round(this.coop.ultCharge || 0),
           en: fd.enemies.map(e => ({
             id: e.id, k: e.kind, bt: e.bossType, cl: e.isClone ? 1 : 0, el: e.elite ? 1 : 0,
             af: e.eliteAffixes, x: Math.round(e.x), y: Math.round(e.y), r: e.r,
@@ -21215,6 +21984,25 @@
             if (Math.random() < 0.24) {
               this._spawnParticles(e.x, e.y + 4, "#ffd166", 1, 35);
             }
+          } else if (e.kind === "voidwraith") {
+            if (dist < 110) this._moveCircle(e, -ux * e.speed * dt, -uy * e.speed * dt);
+            else if (dist > 195) this._moveCircle(e, ux * e.speed * dt, uy * e.speed * dt);
+            else {
+              const strafe = ((Math.floor(e.aiTimer * 1.5) & 1) === 0) ? 1 : -1;
+              this._moveCircle(e, -uy * strafe * e.speed * 0.72 * dt, ux * strafe * e.speed * 0.72 * dt);
+            }
+            if (e.cd <= 0 && dist <= 280) {
+              e.cd = 1.75;
+              const ang = Math.atan2(dy, dx);
+              for (const off of [-0.12, 0.12]) {
+                const a = ang + off;
+                this.projectiles.push({
+                  x: e.x + Math.cos(a) * 14, y: e.y + Math.sin(a) * 14,
+                  vx: Math.cos(a) * 235, vy: Math.sin(a) * 235,
+                  r: 5.5, dmg: e.dmg, fromPlayer: false, color: "#c084fc", accent: "#fde047", voidCore: true, life: 2.3
+                });
+              }
+            }
           } else if (e.kind === "mage") {
             if (dist < 120) this._moveCircle(e, -ux * e.speed * dt, -uy * e.speed * dt);
             else if (dist > 185) this._moveCircle(e, ux * e.speed * dt, uy * e.speed * dt);
@@ -21533,9 +22321,9 @@
                 }
               }
               // =================================================================
-              // 首领 3（第 15 层终焉首领）：白冠统领 · 塞拉菲姆（全屏安全区审判 + 星穹光矛/激光）
+              // 首领 3（第 15 层）：白冠统领 · 塞拉菲姆（全屏安全区审判 + 星穹光矛/激光）
               // =================================================================
-              else {
+              else if (bType === "sovereign") {
                 e.bossPattern = (e.bossPattern + 1) % 3;
                 if (e.bossPattern === 0) {
                   // 【终极全屏大招】终焉审判 · 全屏安全区躲避
@@ -21598,6 +22386,89 @@
                     this._queueEnemySpawn({ kind: "mage", x: sx, y: sy, elite: phase2, delay: 0.95, color: "#74e4ff" });
                   }
                   e.cd = phase2 ? 1.5 : 1.9;
+                }
+              }
+              // =================================================================
+              // 首领 4（第 20 层终极首领）：虚空雷霆主宰 · 艾瑟里昂（雷狱激光 + 落雷矩阵 + 虚空天罚）
+              // =================================================================
+              else {
+                e.bossPattern = (e.bossPattern + 1) % 3;
+                if (e.bossPattern === 0) {
+                  e.channelT = 3.2;
+                  this.sound.play("boss");
+                  this._addFloatText(e.x, e.y - 38, "⚡ 虚空雷狱十字射线！", "#c084fc", 14);
+                  const beams = phase2 ? 4 : 3;
+                  for (let b = 0; b < beams; b++) {
+                    this.bossLasers.push({
+                      owner: e,
+                      angle: baseAng + (Math.PI * 2 * b) / beams,
+                      rotSpeed: phase2 ? 0.92 : -0.72,
+                      length: 500,
+                      warnT: 0.95,
+                      activeT: 2.2,
+                      dmg: Math.floor(e.dmg * 1.18),
+                      color: "#a855f7",
+                      coreColor: "#fde047"
+                    });
+                  }
+                  for (const h of this._getAllActiveHeroes()) {
+                    this.hazardZones.push({
+                      x: Math.round(h.x), y: Math.round(h.y), r: 44,
+                      warnT: 1.05, maxWarnT: 1.05, activeT: 0.35,
+                      dmg: Math.floor(e.dmg * 1.10), color: "#a855f7", coreColor: "#fde047", isBossHazard: true, didBurst: false
+                    });
+                  }
+                  e.cd = 3.5;
+                } else if (e.bossPattern === 1) {
+                  if (phase2) {
+                    this._triggerSovereignJudgment(e, arena, true);
+                  } else {
+                    this.sound.play("warn");
+                    this._addFloatText(e.x, e.y - 38, "⚡ 虚空雷枪四连穿刺！", "#fde047", 14);
+                    for (const sp of [-0.42, -0.14, 0.14, 0.42]) {
+                      const la = baseAng + sp;
+                      this.telegraphLines.push({
+                        x1: e.x, y1: e.y, x2: e.x + Math.cos(la) * 480, y2: e.y + Math.sin(la) * 480,
+                        t: 0.80, maxT: 0.80, width: 17, color: "#c084fc",
+                        onFire: () => {
+                          if (e.hp <= 0) return;
+                          this.sound.play("lightning");
+                          this.projectiles.push({
+                            x: e.x, y: e.y, vx: Math.cos(la) * 470, vy: Math.sin(la) * 470,
+                            r: 7, dmg: Math.floor(e.dmg * 1.18), fromPlayer: false, color: "#fde047", voidCore: true, life: 1.8
+                          });
+                        }
+                      });
+                    }
+                  }
+                  const minions = this.floorData.enemies.filter(o => o.kind !== "boss").length + this.pendingSpawns.length;
+                  if (minions < 3) {
+                    const sx = Math.max(arena.x1 + 36, Math.min(arena.x2 - 36, e.x + (Math.random() < 0.5 ? -80 : 80)));
+                    const sy = Math.max(arena.y1 + 36, Math.min(arena.y2 - 36, e.y - 40));
+                    this._queueEnemySpawn({ kind: "voidwraith", x: sx, y: sy, elite: phase2, delay: 0.90, color: "#c084fc" });
+                  }
+                  e.cd = phase2 ? 3.2 : 2.3;
+                } else {
+                  this.sound.play("warn");
+                  const ringN = phase2 ? 18 : 14;
+                  for (let i = 0; i < ringN; i++) {
+                    const a = baseAng + (Math.PI * 2 * i) / ringN;
+                    this.projectiles.push({
+                      x: e.x, y: e.y,
+                      vx: Math.cos(a) * (phase2 ? 250 : 215), vy: Math.sin(a) * (phase2 ? 250 : 215),
+                      r: 6.5, dmg: e.dmg, fromPlayer: false, color: i % 2 === 0 ? "#c084fc" : "#fde047", voidCore: true, life: 3.0
+                    });
+                  }
+                  const strikeCnt = phase2 ? 6 : 4;
+                  for (let sIdx = 0; sIdx < strikeCnt; sIdx++) {
+                    const hx = sIdx === 0 ? targetP.x : randInt(Math.floor(arena.x1 + 42), Math.floor(arena.x2 - 42));
+                    const hy = sIdx === 0 ? targetP.y : randInt(Math.floor(arena.y1 + 42), Math.floor(arena.y2 - 42));
+                    this.hazardZones.push({
+                      x: hx, y: hy, r: 40, warnT: 1.0, maxWarnT: 1.0, activeT: 0.5,
+                      dmg: Math.floor(e.dmg * 1.15), color: "#a855f7", coreColor: "#fde047", isBossHazard: true, didBurst: false
+                    });
+                  }
+                  e.cd = phase2 ? 1.55 : 1.95;
                 }
               }
             }
@@ -22467,8 +23338,8 @@
         const tFrame = Math.floor(this.elapsed * 7) % 2 === 0 ? 1 : 2;
         const torchSprite = this.atlas[`torch_${curBiome}_${tFrame}`] || this.atlas[`torch_${tFrame}`];
         const flickerR = 38 + Math.sin(this.elapsed * 11.5) * 3.5;
-        const scInner = curBiome === "frost" ? "rgba(116, 228, 255, 0.24)" : "rgba(255, 176, 76, 0.25)";
-        const scMid = curBiome === "frost" ? "rgba(56, 189, 248, 0.08)" : "rgba(255, 108, 36, 0.08)";
+        const scInner = curBiome === "frost" ? "rgba(116, 228, 255, 0.24)" : (curBiome === "void" ? "rgba(192, 132, 252, 0.24)" : "rgba(255, 176, 76, 0.25)");
+        const scMid = curBiome === "frost" ? "rgba(56, 189, 248, 0.08)" : (curBiome === "void" ? "rgba(253, 224, 71, 0.07)" : "rgba(255, 108, 36, 0.08)");
         for (const [tx, ty] of this.floorData.torches) {
           if (tx < x0 || tx > x1 || ty < y0 || ty > y1) continue;
           const lt = this.lightMap[ty][tx];
@@ -22982,7 +23853,7 @@
             ? `enemy_boss_${e.bossType}_${animFrame}`
             : `enemy_${e.kind}_${animFrame}`;
           const spr = this.atlas[sprKey] || this.atlas[`enemy_${e.kind}_0`];
-          const hoverY = e.kind === "bat" || e.kind === "mage" || e.bossType === "lich" || e.bossType === "sovereign"
+          const hoverY = e.kind === "bat" || e.kind === "mage" || e.kind === "voidwraith" || e.bossType === "lich" || e.bossType === "sovereign" || e.bossType === "voidlord"
             ? Math.sin(this.elapsed * 5.2 + e.aiTimer) * 2.5
             : 0;
           if (e.isClone) {
@@ -23368,10 +24239,10 @@
         const glowR = p.torchRadius * TILE * 0.96 * breath;
         const rimInner = curBiome === "lava"
           ? "rgba(255, 132, 48, 0.14)"
-          : (curBiome === "frost" ? "rgba(116, 228, 255, 0.13)" : "rgba(255, 184, 92, 0.15)");
+          : (curBiome === "frost" ? "rgba(116, 228, 255, 0.13)" : (curBiome === "void" ? "rgba(192, 132, 252, 0.14)" : "rgba(255, 184, 92, 0.15)"));
         const rimMid = curBiome === "lava"
           ? "rgba(220, 68, 24, 0.06)"
-          : (curBiome === "frost" ? "rgba(56, 189, 248, 0.05)" : "rgba(110, 231, 183, 0.045)");
+          : (curBiome === "frost" ? "rgba(56, 189, 248, 0.05)" : (curBiome === "void" ? "rgba(124, 58, 237, 0.055)" : "rgba(110, 231, 183, 0.045)"));
         this._drawGlow(ctx, "torch_biome_" + curBiome, p.x, p.y, glowR, rimInner, rimMid);
         if (this.qualityTier >= 1) {
           this._drawGlow(ctx, "torch_core", p.x, p.y - 2, glowR * 0.42, "rgba(255, 220, 150, 0.14)", "rgba(255, 150, 64, 0.04)");
@@ -23930,10 +24801,10 @@
 
         ctx.restore();
 
-        // 16. 屏幕空间生态氛围粒子（石窟微光孢子 / 熔岩余烬火星 / 圣殿飘雪）
+        // 16. 屏幕空间生态氛围粒子（石窟微光孢子 / 熔岩余烬火星 / 圣殿飘雪 / 虚空电弧尘）
         if (this.ambientMotes && this.ambientMotes.length > 0 && this.qualityTier > 0) {
           ctx.save();
-          ctx.fillStyle = curBiome === "lava" ? "#ff8c24" : (curBiome === "frost" ? "#caf0f8" : "#9ef0be");
+          ctx.fillStyle = curBiome === "lava" ? "#ff8c24" : (curBiome === "frost" ? "#caf0f8" : (curBiome === "void" ? "#d8b4fe" : "#9ef0be"));
           const step = this.qualityTier === 1 ? 2 : 1;
           for (let mi = 0; mi < this.ambientMotes.length; mi += step) {
             const m = this.ambientMotes[mi];
@@ -24056,7 +24927,7 @@
             const phase2 = bossRef.hp < bossRef.maxHp * 0.5;
             const p2Label = bossRef.bossType === "wolf"
               ? "第二阶段 · 血性沸腾"
-              : (bossRef.bossType === "lich" ? "第二阶段 · 幽冥分身" : (bossRef.bossType === "sovereign" ? "第二阶段 · 终焉审判" : "第二阶段 · 狂暴"));
+              : (bossRef.bossType === "lich" ? "第二阶段 · 幽冥分身" : (bossRef.bossType === "sovereign" ? "第二阶段 · 终焉审判" : (bossRef.bossType === "voidlord" ? "第二阶段 · 虚空天罚" : "第二阶段 · 狂暴")));
             this.dom.bossTitle.textContent = tr(bossRef.name);
             this.dom.bossPhaseTag.textContent = tr(phase2 ? p2Label : "第一阶段");
             this.dom.bossHpNum.textContent = `${Math.max(0, bossRef.hp)} / ${bossRef.maxHp}`;
@@ -24101,6 +24972,8 @@
           ? "rgba(58, 16, 10, 0.14)"
           : key === "frost"
           ? "rgba(10, 28, 52, 0.14)"
+          : key === "void"
+          ? "rgba(38, 14, 68, 0.16)"
           : "rgba(10, 14, 24, 0.12)";
         const col = key === "lowhp"
           ? "rgba(230, 57, 70, 0.42)"
@@ -24108,6 +24981,8 @@
           ? "rgba(46, 10, 6, 0.38)"
           : key === "frost"
           ? "rgba(6, 18, 38, 0.38)"
+          : key === "void"
+          ? "rgba(22, 8, 46, 0.40)"
           : "rgba(6, 5, 14, 0.36)";
         const grad = gctx.createRadialGradient(c.width / 2, c.height / 2, innerR, c.width / 2, c.height / 2, outerR);
         grad.addColorStop(0, "rgba(0,0,0,0)");

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ember-dungeon-coop
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
